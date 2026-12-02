@@ -100,15 +100,20 @@ svg.i{display:block;flex:none}
 /* Sistemas · Ela Segura (iPhone) */
 .side .sec.sis .sech i{background:#f0447c}
 .side .sec.sis a.on{background:rgba(240,68,124,.2);color:#ffc2d6}
-.elastage{display:none;flex:none;flex-direction:column;align-items:center;gap:8px;color:#dfe2e8;width:460px;max-width:calc(100vw - 48px)}
+.elastage{display:none;flex:none;flex-direction:row;align-items:center;gap:36px;color:#dfe2e8}
+.elastage .ecol{display:flex;flex-direction:column;align-items:center;gap:18px;flex:none}
 .stage.ela-mode .elastage{display:flex}
 .stage.ela-mode .phone-col{display:none}
-.elastage>.wbar,.elastage>.wcap{width:100%}
-.elastage .wbar .stt .dot{background:#f0447c}
-.elastage .wbar .stt b{background:rgba(240,68,124,.2);color:#ffc2d6}
-.elastage .wcap{text-align:center;min-height:36px}
+.einfo{width:230px;flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.einfo .stt{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#fff}
+.einfo .stt .dot{width:8px;height:8px;border-radius:2px;background:#f0447c;display:inline-block}
+.einfo>b{font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:rgba(240,68,124,.2);color:#ffc2d6}
+.einfo .ela-cap{font-size:13px;line-height:18px;color:#aeb3bd}
+.elnk{font-size:11px;color:#8fe0f7;padding:0 2px}
+.elnk:hover{text-decoration:underline}
+@media (max-width:1240px){ .einfo{display:none} }
 .iphone-wrap{flex:none;width:417px;height:876px}
-.iphone{position:relative;width:393px;height:852px;padding:12px;border-radius:58px;background:#0b0b0d;box-shadow:0 0 0 2px #2c2d33,0 30px 70px rgba(0,0,0,.55)}
+.iphone{position:relative;box-sizing:border-box;width:417px;height:876px;padding:12px;border-radius:58px;background:#0b0b0d;box-shadow:0 0 0 2px #2c2d33,0 30px 70px rgba(0,0,0,.55)}
 .iphone::before{content:'';position:absolute;left:50%;top:23px;width:110px;height:30px;margin-left:-55px;border-radius:20px;background:#0b0b0d;z-index:9}
 .escr{position:relative;width:393px;height:852px;border-radius:46px;overflow:hidden;background:#fff}
 .escr .ebase{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -660,10 +665,19 @@ textarea.efield{padding:6px 8px;resize:none}
   <div class="wctl"><button class="sim ghost" onclick="cdBack()" title="Volta para a tela anterior da Central"><i class="lu" data-i="chevron-left" data-s="18" data-c="#c9ccd3"></i>Voltar</button><button class="sim ghost" onclick="openWeb('criada')" title="Dashboard da Central"><i class="lu" data-i="house" data-s="18" data-c="#c9ccd3"></i>Dashboard</button><button class="sim" onclick="setView('app')"><i class="lu" data-i="smartphone" data-s="18" data-c="#8fe0f7"></i>Ver o app do agente</button><span class="sim-hint">Controles do protótipo — não fazem parte da Central</span></div>
 </section>
 <section class="elastage" id="elastage">
-  <div class="wbar"><div class="stt"><i class="dot"></i>Ela Segura · <b class="ela-status">Sem ocorrências</b></div><div class="acts"><button class="lnk" onclick="elHints()">dicas de clique</button><button class="lnk" onclick="elReset()">reiniciar</button></div></div>
-  <div class="iphone-wrap" id="elawrap"><div class="iphone"><div class="escr elamock" id="ela-scr"></div></div></div>
-  <div class="wcap ela-cap"></div>
-  <div class="wctl"><button class="sim ghost" onclick="elBack()"><i class="lu" data-i="chevron-left" data-s="18" data-c="#c9ccd3"></i>Voltar</button><button class="sim ghost" onclick="elGo('home')"><i class="lu" data-i="house" data-s="18" data-c="#c9ccd3"></i>Home</button><button class="sim" onclick="elFn('simProx')"><i class="lu" data-i="bell-ring" data-s="18" data-c="#8fe0f7"></i>Simular risco de proximidade</button><button class="sim ghost" onclick="elVerCentral()"><i class="lu" data-i="monitor" data-s="18" data-c="#c4b5fd"></i>Ver a Central (web)</button><span class="sim-hint">Controles do protótipo — não fazem parte do app</span></div>
+  <div class="ecol">
+    <div class="iphone-wrap" id="elawrap"><div class="iphone"><div class="escr elamock" id="ela-scr"></div></div></div>
+    <div class="controls">
+      <div class="ctl-row">
+        <button class="sim ghost" onclick="elBack()" title="Volta para a tela anterior"><i class="lu" data-i="chevron-left" data-s="18" data-c="#c9ccd3"></i>Voltar</button>
+        <button class="sim ghost" onclick="elGo('home')" title="Vai direto para a Home"><i class="lu" data-i="house" data-s="18" data-c="#c9ccd3"></i>Home</button>
+        <button class="sim" onclick="elFn('simProx')"><i class="lu" data-i="bell-ring" data-s="18" data-c="#8fe0f7"></i>Simular risco</button>
+        <button class="sim ghost" onclick="elVerCentral()" title="Abre a Central de Despacho"><i class="lu" data-i="monitor" data-s="18" data-c="#c4b5fd"></i>Ver a Central (web)</button>
+      </div>
+      <span class="sim-hint">Controles do protótipo — não fazem parte do app · <button class="elnk" onclick="elHints()">dicas de clique</button> · <button class="elnk" onclick="elReset()">reiniciar</button></span>
+    </div>
+  </div>
+  <aside class="einfo"><div class="stt"><i class="dot"></i>Ela Segura</div><b class="ela-status">Sem ocorrências</b><div class="ela-cap"></div></aside>
 </section>
 <div class="phone-col">
 <div class="device-wrap" id="devwrap">
@@ -2052,7 +2066,7 @@ function elVerCentral(){ const p=el.pan>0; openWeb('dash'); if(p) snack('Pânico
 document.querySelectorAll('.side a[data-ela]').forEach(a=>a.addEventListener('click',()=>{ openEla(a.dataset.ela); if(window.innerWidth<980) toggleSide(false); }));
 renderEla();
 
-function fit(){ const w=$('devwrap'); const flowW=($('flow')&&$('flow').classList.contains('on')&&window.innerWidth>1180)?568:0; const sideW=(window.innerWidth>=980 && !(flowW&&window.innerWidth<=1420))?300:0; const h=window.innerHeight-48-64, ww=window.innerWidth-48-sideW-flowW; const s=Math.min(1,h/842,ww/392); w.style.transform='scale('+s+')'; const m=-(842*(1-s))/2; w.style.marginBottom=m+'px'; w.style.marginTop=m+'px'; const ew=$('elawrap'); if(ew){ const s2=Math.min(1,(window.innerHeight-48-232)/876,ww/417); ew.style.transform='scale('+s2+')'; const m2=-(876*(1-s2))/2; ew.style.marginTop=m2+'px'; ew.style.marginBottom=m2+'px'; } }
+function fit(){ const w=$('devwrap'); const flowW=($('flow')&&$('flow').classList.contains('on')&&window.innerWidth>1180)?568:0; const sideW=(window.innerWidth>=980 && !(flowW&&window.innerWidth<=1420))?300:0; const h=window.innerHeight-48-64, ww=window.innerWidth-48-sideW-flowW; const s=Math.min(1,h/842,ww/392); w.style.transform='scale('+s+')'; const m=-(842*(1-s))/2; w.style.marginBottom=m+'px'; w.style.marginTop=m+'px'; const ew=$('elawrap'); if(ew){ /* mesma altura externa do aparelho do App do Agente (842px × s) */ const s2=s*842/876; ew.style.transform='scale('+s2+')'; const m2=-(876*(1-s2))/2, mx=-(417*(1-s2))/2; ew.style.margin=m2+'px '+mx+'px'; } }
 window.addEventListener('resize',fit); fit();
 show('s-login');
 </script>
