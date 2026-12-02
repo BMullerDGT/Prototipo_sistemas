@@ -680,171 +680,51 @@ textarea.efield{padding:6px 8px;resize:none}
 <div class="stage">
 <aside class="side" id="side">
   <h2>Bridgefy Go</h2>
-  <p>Protótipo navegável dos módulos Bridgefy Go. Clique nos elementos das telas ou use os atalhos abaixo.</p>
+  <p>Protótipo navegável dos módulos Bridgefy Go. Navegue clicando nos elementos das telas; abaixo ficam as telas iniciais e os estados que não se alcançam pelo fluxo.</p>
   <div class="sideact"><button onclick="toggleFs()" title="Mostra só o protótipo, com a barra de módulos ao lado (tecla F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>Tela cheia</button></div>
   <div class="sec app open" id="sec-app">
     <button class="sech" onclick="toggleMenuSec('app')"><i></i>App do Agente<svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
     <div class="secb">
-      <div class="grp">Acesso</div>
-      <a data-go="s-login">Login</a>
-      <div class="grp">Dashboard</div>
+      <div class="grp">Tela inicial</div>
       <a data-go="s-dash">Dashboard do Agente</a>
-      <a data-go="s-notif">Notificações</a>
-      <div class="grp">Jornada</div>
-      <a data-go="s-veic">Veículo (vincular)</a>
-      <a data-go="s-gestao">Gestão do veículo</a>
-      <a data-go="s-fim">Finalizar jornada</a>
-      <div class="grp">Ocorrências</div>
-      <a data-go="s-ocor">Lista de ocorrências</a>
-      <a data-go="s-nova">Nova ocorrência (criar)</a>
-      <a data-go="s-mapa">Mapa</a>
-      <a data-go="s-gmaps">Navegação (Google Maps)</a>
-      <a data-go="s-rev">Revisão da ocorrência</a>
-      <a data-go="s-bol">Boletim de atendimento</a>
-      <a data-go="s-vit">Envolvido (Outro)</a>
-      <a data-go="s-danos">Danos — Veículo</a>
-      <div class="grp">Outros</div>
-      <a data-go="s-guar">Guarnição</a>
-      <a data-go="s-equip">Equipamentos</a>
     </div>
   </div>
   <div class="sec web" id="sec-web">
     <button class="sech" onclick="toggleMenuSec('web')"><i></i>Central de Despacho (web)<svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
     <div class="secb">
-      <div class="grp">Central de Despacho</div>
+      <div class="grp">Tela inicial</div>
       <a data-web="modulos">Módulos (página inicial)</a>
-      <a data-web="dash">Dashboard</a>
-      <a data-web="occList">Ocorrências · lista ampliada</a>
-      <a data-web="guarList">Guarnições · lista ampliada</a>
-      <a data-web="card">Card da ocorrência</a>
-      <a data-web="vtr">Guarnição no mapa</a>
-      <a data-web="drawer">Drawer · Resumo</a>
-      <a data-web="drawerHist">Drawer · Histórico</a>
-      <a data-web="drawerFace">Drawer · Alerta facial (origem)</a>
-      <a data-web="drawerVeic">Drawer · Alerta veicular (origem)</a>
-      <a data-web="modalDisp">Despachar ocorrência (modal)</a>
-      <a data-web="modalDispG">Despachar guarnição (modal)</a>
-      <a data-web="modalFin">Finalizar ocorrência (confirmação)</a>
-      <a data-web="modalMotivo">Motivo da finalização (modal)</a>
-      <a data-web="modalPausa">Pausa operacional (modal)</a>
-      <a data-web="modalStatus">Alterar status da guarnição</a>
-      <a data-web="pesquisa">Histórico / pesquisa</a>
-      <div class="grp">Kanban</div>
-      <a data-web="kanban">Kanban · arrastar e soltar</a>
-      <a data-web="kbSel">Kanban · selecionar ativado</a>
+      <div class="grp">Fora do fluxo</div>
       <a data-web="kbDragDemo">Kanban · arrastar ativo (design)</a>
-      <a data-web="kbDrawer">Kanban · detalhe do card</a>
-      <a data-web="kbFinOk">Kanban · finalizadas com sucesso</a>
       <a data-web="kbEmpty">Kanban · vazio</a>
-      <div class="grp">Registro de ocorrência</div>
-      <a data-web="reg0">Nova ocorrência (formulário)</a>
-      <a data-web="reg1">Envolvido · formulário</a>
-      <a data-web="reg2">Envolvido · adicionado</a>
-      <a data-web="reg3">2º envolvido</a>
-      <a data-web="reg4">Veículo, quantitativos e histórico</a>
-      <a data-web="modalDispF">Despachar a partir do registro</a>
-      <a data-web="modalCancel">Cancelar registro (modal)</a>
-      <a data-web="alertForagido">Alerta de foragido</a>
     </div>
   </div>
   <div class="sec sis" id="sec-sis">
     <button class="sech" onclick="toggleMenuSec('sis')"><i></i>Sistemas · Ela Segura<svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
     <div class="secb">
-      <div class="grp">Login</div>
+      <div class="grp">Tela inicial</div>
+      <a data-ela="home">Home · Bem-vinda</a>
+      <div class="grp">Fora do fluxo</div>
       <a data-ela="login">Login</a>
-      <a data-ela="termo">Primeiro acesso · termo de aceite</a>
-      <div class="grp">Home</div>
-      <a data-ela="home">Home</a>
-      <a data-ela="homePan">Home · pânico em andamento</a>
-      <a data-ela="homeProx">Home · risco de proximidade</a>
-      <div class="grp">Pânico</div>
-      <a data-ela="panico">Botão do Pânico</a>
-      <div class="grp">Risco proximidade</div>
-      <a data-ela="proxSheet">Endereços monitorados</a>
-      <a data-ela="proxUp">Lista ampliada</a>
-      <div class="grp">Gravar áudio</div>
-      <a data-ela="audio">Gravador</a>
-      <a data-ela="audioRec">Gravando</a>
-      <a data-ela="authModal">Confirme que você é você</a>
-      <a data-ela="authBio">Verificação por biometria</a>
-      <a data-ela="authSenha">Verificação por senha</a>
-      <a data-ela="hist">Histórico de áudios</a>
-      <div class="grp">Diário de segurança</div>
-      <a data-ela="ibesm">IBESM · formulário</a>
     </div>
   </div>
   <div class="sec web saf" id="sec-saf">
     <button class="sech" onclick="toggleMenuSec('saf')"><i></i>Sistemas · Safeway<svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
     <div class="secb">
-      <div class="grp">Consulta · Passagens</div>
-      <a data-sw="load">Carregando</a>
-      <a data-sw="list">Lista de passagens · perfil público</a>
+      <div class="grp">Consulta · tela inicial</div>
+      <a data-sw="list">Lista de passagens</a>
+      <div class="grp">Consulta · fora do fluxo</div>
       <a data-sw="listPri">Lista de passagens · perfil privado</a>
-      <a data-sw="filt">Filtros</a>
-      <a data-sw="filtOn">Filtros aplicados</a>
       <a data-sw="empty">Sem resultados</a>
       <a data-sw="erro">Erro ao carregar</a>
-      <div class="grp">Consulta · Verificação</div>
-      <a data-sw="ver">Foto · perfil público</a>
-      <a data-sw="verPri">Foto · perfil privado</a>
-      <a data-sw="verMapa">Mapa da câmera</a>
-      <a data-sw="rotaSel">Rota · placa e passagem selecionadas</a>
-      <div class="grp">Consulta · Mapa · Rotas</div>
-      <a data-sw="mapa0">Mapa vazio</a>
-      <a data-sw="cal">Período · calendário</a>
-      <a data-sw="res5">Rota · até 5 passagens</a>
-      <a data-sw="fotos5">Ver fotos · até 5</a>
-      <a data-sw="res15">Rota · mais de 15 passagens</a>
-      <a data-sw="fotos15">Ver fotos · mais de 15</a>
-      <a data-sw="semp">Placa sem passagens</a>
-      <a data-sw="semp2">Placa sem passagens · com últimas placas</a>
-      <a data-sw="zoom">Imagem ampliada</a>
-      <div class="grp">Consulta · Mapa · Coletas</div>
-      <a data-sw="colGrp">Câmeras agrupadas</a>
-      <a data-sw="colHover">Balão do agrupamento</a>
-      <a data-sw="colDes">Câmeras desagrupadas</a>
-      <a data-sw="colCat">Filtro por categoria</a>
-      <a data-sw="camPubLoad">Câmera pública · carregando</a>
-      <a data-sw="camPub">Câmera pública · última passagem</a>
-      <a data-sw="camPubSem">Câmera pública · sem passagem</a>
-      <a data-sw="camPri">Câmera privada · última passagem</a>
-      <a data-sw="camPriSem">Câmera privada · sem passagem</a>
-      <a data-sw="camOff">Câmera offline · última passagem</a>
-      <a data-sw="camOffSem">Câmera offline · sem passagem</a>
-      <div class="grp">Monitoramento · Alertas</div>
-      <a data-sw="mAl">Alertas · card não lido</a>
-      <a data-sw="mVer">Verificação de passagem</a>
-      <a data-sw="mAlLido">Alertas · card lido</a>
-      <a data-sw="mAlFilt">Filtros · Leitura do alerta</a>
-      <a data-sw="mAlNl">Resultado · Não lido</a>
-      <a data-sw="mAlVel">Filtro por Velocidade</a>
-      <a data-sw="mAlMulti">Vários filtros</a>
-      <a data-sw="mAlRm">Remover um filtro</a>
-      <a data-sw="mAlEmpty">Estado vazio</a>
-      <div class="grp">Monitoramento · Gerenciamento</div>
-      <a data-sw="mGe">Listagem</a>
-      <a data-sw="mGeFilt">Filtros · Tipo de lista</a>
-      <a data-sw="mGeFiltVel">Filtros · Velocidade selecionada</a>
-      <a data-sw="mGeVel">Resultado · Velocidade</a>
-      <a data-sw="mGeEmpty">Sem resultados</a>
-      <div class="grp">Monitoramento · Criar alerta</div>
-      <a data-sw="mCr0">Monitoramento de placa · vazio</a>
-      <a data-sw="mCr1">Placa consultada</a>
-      <a data-sw="mCr2">Visibilidade e grupos</a>
-      <a data-sw="mCr3">Formulário completo</a>
-      <a data-sw="mCrDesc">Descartar</a>
-      <a data-sw="mCv0">Velocidade · vazio</a>
-      <a data-sw="mCv1">Velocidade · preenchido</a>
-      <a data-sw="mCrOk">Alerta criado</a>
-      <a data-sw="mCrErr">Erro ao criar</a>
-      <div class="grp">Monitoramento · Editar e excluir</div>
-      <a data-sw="mGeMenu">Mais ações</a>
-      <a data-sw="mEd">Editar alerta</a>
-      <a data-sw="mEdOk">Alerta atualizado</a>
-      <a data-sw="mEdErr">Erro ao atualizar</a>
-      <a data-sw="mEx">Excluir · confirmação</a>
-      <a data-sw="mExOk">Alerta excluído</a>
-      <a data-sw="mExErr">Erro ao excluir</a>
+      <div class="grp">Monitoramento · tela inicial</div>
+      <a data-sw="mAl">Alertas</a>
+      <div class="grp">Monitoramento · fora do fluxo</div>
+      <a data-sw="mAlEmpty">Alertas · estado vazio</a>
+      <a data-sw="mGeEmpty">Gerenciamento · sem resultados</a>
+      <a data-sw="mCrErr">Erro ao criar alerta</a>
+      <a data-sw="mEdErr">Erro ao atualizar alerta</a>
+      <a data-sw="mExErr">Erro ao excluir alerta</a>
     </div>
   </div>
   <div class="grp">Fluxos</div>
@@ -2256,7 +2136,7 @@ const st=document.createElement('style'); st.textContent='.dg{width:40px;height:
 /* ---------- fit device to viewport ---------- */
 /* ===== Sistemas · Ela Segura (app da mulher) — design "MULHER_LIGHT" ===== */
 const EL_DIR='';
-let el={state:'login',pan:0,prox:false,hints:false,toast:null,hist:[],form:{r1:'sim',r2:'sim',r3:'sim',r4:'sim'},mon:''};
+let el={state:'home',pan:0,prox:false,hints:false,toast:null,hist:[],form:{r1:'sim',r2:'sim',r3:'sim',r4:'sim'},mon:''};
 let elTimer=null, elToastT=null;
 const epx=b=>`left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[3]}px`;
 const E_TOP=[{b:[268,72,30,32],tip:'Tema (fora do protótipo)',fn:'noproto'},{b:[308,72,30,32],tip:'Perfil (fora do protótipo)',fn:'noproto'},{b:[348,72,30,32],tip:'Notificações · simular risco de proximidade',fn:'simProx'}];
@@ -2328,7 +2208,7 @@ function elaHTML(){ const sc=ELS[el.state]; const img=typeof sc.img==='function'
 function markElaLinks(){ const s=el.state; const key=s==='home'?(el.pan>0?'homePan':el.prox?'homeProx':'home'):(s==='hist2'||s==='hist3')?'hist':s; document.querySelectorAll('.side a[data-ela]').forEach(a=>a.classList.toggle('on',view==='ela'&&a.dataset.ela===key)); }
 function renderEla(){ const scr=$('ela-scr'); if(!scr) return; const keep=el.state==='ibesm'&&scr.querySelector('.eform')?scr.querySelector('.eform').scrollTop:0; scr.innerHTML=elaHTML(); scr.classList.toggle('hints',el.hints); if(keep&&scr.querySelector('.eform')) scr.querySelector('.eform').scrollTop=keep; const sc=ELS[el.state]; document.querySelectorAll('.ela-status').forEach(e=>e.textContent=elStatusLabel()); document.querySelectorAll('.ela-cap').forEach(e=>e.textContent=typeof sc.cap==='function'?sc.cap():sc.cap); markElaLinks(); }
 function openEla(k){ setView('ela'); if(k==='homePan'){ clearTimeout(elTimer); if(el.pan===0) el.pan=1; el.prox=false; k='home'; } else if(k==='homeProx'){ clearTimeout(elTimer); el.pan=0; el.prox=true; k='home'; } else if(k==='home'&&false){} elGo(k); renderEla(); }
-function elReset(){ clearTimeout(elTimer); clearTimeout(elToastT); el={state:'login',pan:0,prox:false,hints:el.hints,toast:null,hist:[],form:{r1:'sim',r2:'sim',r3:'sim',r4:'sim'},mon:''}; renderEla(); }
+function elReset(){ clearTimeout(elTimer); clearTimeout(elToastT); el={state:'home',pan:0,prox:false,hints:el.hints,toast:null,hist:[],form:{r1:'sim',r2:'sim',r3:'sim',r4:'sim'},mon:''}; renderEla(); }
 function elHints(){ el.hints=!el.hints; renderEla(); }
 function elVerCentral(){ const p=el.pan>0; openWeb('dash'); if(p) snack('Pânico ativado pelo app Ela Segura (Gabriela Klein) — linha "Pânico ativado: App da mulher", com o ícone de origem Ela Segura.','warn',6000); }
 document.querySelectorAll('.side a[data-ela]').forEach(a=>a.addEventListener('click',()=>{ openEla(a.dataset.ela); if(window.innerWidth<980) toggleSide(false); }));
@@ -2602,7 +2482,7 @@ function fit(){ const w=$('devwrap'); const fs=document.body.classList.contains(
   w.style.transform='scale('+s+')'; const m=-(842*(1-s))/2; w.style.marginBottom=m+'px'; w.style.marginTop=m+'px'; const mh=s>1?(392*(s-1))/2:0; w.style.marginLeft=mh+'px'; w.style.marginRight=mh+'px';
   const ew=$('elawrap'); if(ew){ /* mesma altura externa do aparelho do App do Agente (842px × s) */ const s2=s*842/876; ew.style.transform='scale('+s2+')'; const m2=-(876*(1-s2))/2, mx=-(417*(1-s2))/2; ew.style.margin=m2+'px '+mx+'px'; } }
 window.addEventListener('resize',fit); fit();
-show('s-login');
+show('s-dash');
 setView('web');
 </script>
 </body>
