@@ -200,6 +200,7 @@ body.only-go #sec-saf{display:none}
 .swmock .swstick .snack{top:1.5cqw;left:21cqw;right:auto;max-width:56cqw;font-size:max(11px,.95cqw)}
 .swmock .hs.nohl,.swmock .hs.nohl:hover{border-color:transparent;background:transparent}
 .swmock .hs.nohl .tip{display:none}
+.swmock .hs.swsb .tip{left:calc(100% + 6px);top:50%;transform:translateY(-50%)}
 .swmock .snack.info{background:#2b2f36}
 .swscrim{position:absolute;left:0;top:0;width:100%;height:calc(100cqw * 1024 / 1440);background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center}
 .swzoom{position:relative;background:#fff;padding:1.39cqw;border-radius:.55cqw;width:91.67cqw;box-sizing:border-box;box-shadow:0 1.4cqw 4cqw rgba(0,0,0,.45)}
@@ -229,6 +230,31 @@ body.only-go #sec-saf{display:none}
 .swbtn.off{display:none}
 .swwarn{position:absolute;z-index:2;background:#fff0db;color:#6e6e6c;font-size:.764cqw;line-height:1.11cqw;pointer-events:none;overflow:hidden}
 .swpf{display:inline-flex;align-items:center;gap:6px}
+.swspr{position:absolute;display:block;z-index:2;pointer-events:none}
+.swspr.top{z-index:5}
+.swmock:has(.swspr.top) .swbell,.swmock:has(.atoast) .swbell{visibility:hidden}
+.ain{position:absolute;z-index:4;box-sizing:border-box;border:0;outline:0;margin:0;padding:0 0 0 .83cqw;background:#fff;color:#3d3d3c;font-family:'Barlow',sans-serif;font-size:.972cqw}
+.ain::placeholder{color:#787878;opacity:1}
+.amenu{position:absolute;z-index:5;box-sizing:border-box;background:#fff;border:1px solid #d9d9d9;border-radius:.55cqw;box-shadow:0 .35cqw 1.1cqw rgba(0,0,0,.14)}
+.amenu .r{position:absolute;border-radius:.28cqw;cursor:pointer}
+.amenu .r:hover{background:#eef9fb}
+.amenu .r.on{background:#d2f2f8}
+.amenu .r img{position:absolute;top:0;height:100%;display:block;mix-blend-mode:multiply;pointer-events:none}
+.ascrim{position:absolute;left:0;top:0;width:100%;height:calc(100cqw * 1024 / 1440);background:rgba(0,0,0,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center}
+.adlg{position:relative;width:34.58cqw;aspect-ratio:498/384;filter:drop-shadow(0 1cqw 2.2cqw rgba(0,0,0,.3))}
+.adlg>img.bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.adlg .spr{position:absolute;display:block;pointer-events:none;z-index:2}
+.adlg .v{position:absolute;z-index:2;background:#fff;color:#202a44;font-family:'Barlow',sans-serif;font-size:.972cqw;display:flex;align-items:center;white-space:nowrap;pointer-events:none}
+.adlg .pop{position:absolute;z-index:5}
+.adlg .pop.sh{filter:drop-shadow(0 .3cqw .8cqw rgba(0,0,0,.18))}
+.adlg .pop>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.adlg .pop .hs:hover{background:rgba(32,42,68,.06);border-color:transparent}
+.adrw{position:absolute;right:0;top:0;width:39.51cqw;height:100%;background:#fff;border-radius:.83cqw 0 0 .83cqw;overflow:hidden;box-shadow:-.5cqw 0 2cqw rgba(0,0,0,.2)}
+.adrw .in{position:relative;width:100%;aspect-ratio:569/619}
+.adrw .in>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.atoast{position:absolute;left:59.44cqw;top:1.67cqw;width:38.89cqw;aspect-ratio:560/92;filter:drop-shadow(0 .28cqw .7cqw rgba(0,0,0,.2))}
+.atoast>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.atoast>span{position:absolute;background:#e7f6ec;color:#454545;font-family:'Barlow',sans-serif;font-size:.972cqw;display:flex;align-items:center;white-space:nowrap}
 .swtag{position:absolute;z-index:2;background:#ececeb;color:#3d3d3c;font-size:.764cqw;font-weight:600;letter-spacing:.03em;border-radius:1.5cqw;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .swchips{position:absolute;z-index:4;background:#fff;display:flex;align-items:center;gap:.55cqw;padding-left:.28cqw;box-sizing:border-box}
 .swchips span{height:2.22cqw;padding:0 .83cqw;border-radius:.42cqw;background:#ececeb;color:#3d3d3c;font-family:'Barlow',sans-serif;font-size:.972cqw;display:flex;align-items:center;gap:.5cqw;cursor:pointer;box-sizing:border-box;border:1px solid transparent;white-space:nowrap}
@@ -703,7 +729,22 @@ textarea.efield{padding:6px 8px;resize:none}
 .ncard.closed .nbody{display:none}
 .ncard.closed h3 svg{transform:rotate(180deg)}
 .ncard .nl{font-size:14px;line-height:20px;color:var(--c1)}
-.inp.fill{cursor:pointer}
+.inp.fill,.inp.bfill{cursor:pointer}
+.inp.ffill,.inp.fsel{cursor:pointer}
+.inp.fx{flex:1;min-width:0}
+.inp.sqb{width:44px;flex:none;padding:0;justify-content:center;color:var(--c3)}
+.inp.fdis,.fdis{opacity:.45;pointer-events:none}
+.frow{display:flex;align-items:center;gap:8px;min-height:44px}
+.frow>.nl{flex:none;width:148px;letter-spacing:0}
+.frow>.inp,.frow>.seg2{flex:1;min-width:0}
+.seg2{display:flex;gap:4px}
+.seg2 span{flex:1;height:36px;border-radius:6px;background:var(--bg2);border:1px solid var(--b2);color:var(--c2);font-size:14px;line-height:20px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.seg2 span.on{background:#2b8af0;border-color:#2b8af0;color:#fff}
+.anxbox{min-height:56px;border:1px solid var(--b3);border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:20px;color:var(--c2)}
+.anxbtn{height:40px;border-radius:6px;border:1px solid var(--b3);background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.14);display:flex;align-items:center;gap:12px;padding:0 16px;font-size:14px;line-height:20px;color:var(--c2);cursor:pointer}
+.selopt{padding:13px 24px;font-size:14px;line-height:20px;color:var(--c2);cursor:pointer}
+.selopt:hover,.selopt.on{background:var(--bg2)}
+.ncard>.nbody:first-child{margin:0}
 .btn.nova-off{background:#b8e9f8;color:#fff;pointer-events:none}
 .badge.yellow{background:#fff6dc;color:var(--yellow)}
 .badge.green-s{background:#119a4e;color:#fff}
@@ -771,16 +812,10 @@ textarea.efield{padding:6px 8px;resize:none}
       <a data-sw="list">Lista de passagens</a>
       <div class="grp">Consulta · fora do fluxo</div>
       <a data-sw="listPri">Lista de passagens · perfil privado</a>
-      <a data-sw="empty">Sem resultados</a>
-      <a data-sw="erro">Erro ao carregar</a>
       <div class="grp">Monitoramento · tela inicial</div>
       <a data-sw="mAl">Alertas</a>
-      <div class="grp">Monitoramento · fora do fluxo</div>
-      <a data-sw="mAlEmpty">Alertas · estado vazio</a>
-      <a data-sw="mGeEmpty">Gerenciamento · sem resultados</a>
-      <a data-sw="mCrErr">Erro ao criar alerta</a>
-      <a data-sw="mEdErr">Erro ao atualizar alerta</a>
-      <a data-sw="mExErr">Erro ao excluir alerta</a>
+      <div class="grp">Auditoria · tela inicial</div>
+      <a data-sw="aList">Listagem de auditoria</a>
     </div>
   </div>
   <div class="grp">Fluxos</div>
@@ -808,7 +843,7 @@ textarea.efield{padding:6px 8px;resize:none}
   <div class="wbar"><div class="stt"><i class="dot"></i>Safeway · <span class="sw-mod">Consulta</span> · <b class="sw-status">Perfil público</b></div><div class="acts"><button class="lnk" onclick="swHints()">dicas de clique</button><button class="lnk" onclick="openLbSW()">ampliar</button><button class="lnk" onclick="swReset()">reiniciar</button></div></div>
   <div class="web"><div class="bar"><i></i><i></i><i></i><span class="url sw-url">safeway.bridgefy.com/consulta</span></div><div class="scr swmock" id="sw-big"></div></div>
   <div class="wcap sw-cap"></div>
-  <div class="wctl"><button class="sim ghost" onclick="swBack()" title="Volta para a tela anterior do Safeway"><i class="lu" data-i="chevron-left" data-s="18" data-c="#c9ccd3"></i>Voltar</button><button class="sim ghost" onclick="swOpen('list')" title="Lista de passagens"><i class="lu" data-i="house" data-s="18" data-c="#c9ccd3"></i>Passagens</button><button class="sim" onclick="swFn('perfil')" title="Alterna o perfil do usuário: público ou privado"><span class="swpf">Perfil: <b class="sw-pf">público</b></span></button><button class="sim" onclick="swFn('simNotif')" title="Gera um alerta em tempo real: pop-up, contador no sino e item na central de notificações"><i class="lu" data-i="bell-ring" data-s="18" data-c="#8fe0f7"></i>Simular notificação</button><button class="sim ghost" onclick="swFn('simErro')" title="Simula falha ao carregar as passagens">Simular erro</button><button class="sim ghost" onclick="swFn('simVazio')" title="Simula uma busca sem resultados">Simular sem resultados</button><span class="sim-hint">Controles do protótipo — não fazem parte do Safeway</span></div>
+  <div class="wctl"><button class="sim ghost" onclick="swBack()" title="Volta para a tela anterior do Safeway"><i class="lu" data-i="chevron-left" data-s="18" data-c="#c9ccd3"></i>Voltar</button><button class="sim ghost" onclick="swOpen('list')" title="Lista de passagens"><i class="lu" data-i="house" data-s="18" data-c="#c9ccd3"></i>Passagens</button><button class="sim" onclick="swFn('perfil')" title="Alterna o perfil do usuário: público ou privado"><span class="swpf">Perfil: <b class="sw-pf">público</b></span></button><button class="sim" onclick="swFn('simNotif')" title="Gera um alerta em tempo real: pop-up, contador no sino e item na central de notificações"><i class="lu" data-i="bell-ring" data-s="18" data-c="#8fe0f7"></i>Simular notificação</button><span class="sim-hint">Controles do protótipo — não fazem parte do Safeway</span></div>
 </section>
 <section class="elastage" id="elastage">
   <div class="ecol">
@@ -1177,111 +1212,388 @@ textarea.efield{padding:6px 8px;resize:none}
         <div class="col" style="flex:1;align-items:center;gap:4px"><span class="lab-s" style="color:var(--c1)">Data/Hora</span><span class="p-s" data-o="dt">02/12/2026 11:33</span></div>
       </div>
       <div class="ncard">
-        <h3 onclick="toggleSec(this)">Dados do solicitante</h3>
+        <h3 style="cursor:default">Dados do solicitante</h3>
         <div class="nbody">
           <div class="field"><span class="nl">Nome</span><div class="inp ro"><span class="v" data-o="sol">bruno</span></div></div>
           <div class="field"><span class="nl">Telefone</span><div class="inp ro"><span class="v" data-o="tel">N/A</span></div></div>
-          <div class="field"><span class="nl">Documento</span><div class="inp ro"><span class="v" data-o="doc">123.213.213-12</span></div></div>
+          <div class="field"><span class="nl">Documento</span><div class="inp ro"><span class="v" data-o="doc">N/A</span></div></div>
           <div class="field"><span class="nl">Classificação da chamada</span><div class="inp ro"><span class="v" data-o="clas">N/A</span></div></div>
+          <div class="row" style="gap:8px;cursor:pointer" onclick="bolChk('envolvido')"><span data-bc="envolvido" class="chk" style="width:18px;height:18px;border-color:#3d3d3c"><i class="lu" data-i="check" data-s="12" data-c="#fff" data-w="3"></i></span><span class="nl" style="font-size:14px;line-height:20px;color:var(--c1)">Envolvido</span></div>
         </div>
       </div>
-      <div class="ncard">
-        <h3 onclick="toggleSec(this)">Narrativa</h3>
+      <div class="ncard closed">
+        <h3 onclick="toggleSec(this)">Narrativa <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
         <div class="nbody"><div class="field"><span class="nl">Descrição da ocorrência</span><div class="inp ro ta" style="min-height:90px"><span class="v" style="white-space:normal" data-o="desc">N/A</span></div></div></div>
       </div>
       <div class="ncard">
-        <h3 onclick="toggleSec(this)">Localização da ocorrência</h3>
         <div class="nbody">
-          <div class="field"><span class="nl">Logradouro</span><div class="inp ro"><span class="v" data-o="rua">Rua João Pessoa</span></div></div>
-          <div class="field"><span class="nl">Bairro</span><div class="inp ro"><span class="v" data-o="bairro">Centro</span></div></div>
-          <div class="field"><span class="nl">Município</span><div class="inp ro"><span class="v" data-o="cidade">Montenegro</span></div></div>
+          <div class="field"><span class="nl">Situação real *</span><div class="inp ph bfill" data-b="sitreal" data-ph="Selecione" data-fill="@title"><span class="v">Selecione</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987" data-w="1.5"></i></div></div>
+          <div class="row" style="gap:8px;cursor:pointer" onclick="bolChk('manter')"><span data-bc="manter" class="chk" style="width:18px;height:18px;border-color:#3d3d3c"><i class="lu" data-i="check" data-s="12" data-c="#fff" data-w="3"></i></span><span class="nl">Manter dados da natureza</span></div>
+          <div class="field"><span class="nl" style="font-weight:500">Descrição *</span><span class="p-xs" style="margin-top:-4px">Adicione informações para o registro.</span><div class="inp ta ph bfill" style="min-height:110px" data-b="bdesc" data-ph="Digite as informações para registro" data-fill="Equipe no local. Veículo estacionado em local proibido; condutor identificado e orientado."><span class="v" style="white-space:normal">Digite as informações para registro</span></div></div>
+        </div>
+      </div>
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Localização da ocorrência <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="field"><span class="nl">Buscar CEP</span><div class="inp ph bfill" data-b="cep" data-ph="00000-000" data-fill="92510-260"><i class="lu" data-i="search" data-s="20" data-c="#898987" data-w="1.5"></i><span class="v">00000-000</span></div></div>
+          <div class="field"><span class="nl">UF *</span><div class="inp ph bfill" data-b="uf" data-ph="UF" data-fill="RS"><span class="v">UF</span></div></div>
+          <div class="field"><span class="nl">Município *</span><div class="inp ph bfill" data-b="cidade" data-ph="Nome da cidade" data-fill="Montenegro"><span class="v">Nome da cidade</span></div></div>
+          <div class="field"><span class="nl">Logradouro *</span><div class="inp ph bfill" data-b="rua" data-ph="Nome da rua" data-fill="Rua João Pessoa"><span class="v">Nome da rua</span></div></div>
+          <div class="field"><span class="nl">Número</span><div class="inp ph bfill" data-b="num" data-ph="0000" data-fill="120"><span class="v">0000</span></div></div>
+          <div class="field"><span class="nl">Complemento</span><div class="inp ph bfill" data-b="compl" data-ph="Ex. Apto 000" data-fill="Apto 101"><span class="v">Ex. Apto 000</span></div></div>
+          <div class="field"><span class="nl">Bairro</span><div class="inp ph bfill" data-b="bairro" data-ph="Nome do bairro" data-fill="Centro"><span class="v">Nome do bairro</span></div></div>
+          <div class="field"><span class="nl">Ponto de referência</span><div class="inp ph bfill" data-b="ref" data-ph="Ex. Em frente ao supermercado" data-fill="Em frente ao supermercado"><span class="v">Ex. Em frente ao supermercado</span></div></div>
+          <div class="field"><span class="nl">Tipo de via</span><div class="inp ph bfill" data-b="via" data-ph="Selecione" data-fill="Via pública"><span class="v">Selecione</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987" data-w="1.5"></i></div></div>
         </div>
       </div>
     </div>
     <!-- TAB ENVOLVIDOS -->
     <div id="t-env" class="col" style="display:none;padding:16px;gap:16px">
-      <div class="col" style="gap:8px"><span class="lab-m">Infrator</span><div class="emptybox">Nenhum infrator adicionado</div><button class="addlink" onclick="go('s-vit')"><i class="lu" data-i="plus" data-s="16" data-c="#226ebf" data-w="1.5"></i>Adicionar</button></div>
-      <div class="col" style="gap:8px"><span class="lab-m">Vítima</span><div class="emptybox">Nenhuma vítima adicionada</div><button class="addlink" onclick="go('s-vit')"><i class="lu" data-i="plus" data-s="16" data-c="#226ebf" data-w="1.5"></i>Adicionar</button></div>
-      <div class="col" style="gap:8px"><span class="lab-m">Testemunha</span><div class="emptybox">Nenhuma testemunha adicionada</div><button class="addlink" onclick="go('s-vit')"><i class="lu" data-i="plus" data-s="16" data-c="#226ebf" data-w="1.5"></i>Adicionar</button></div>
-      <div class="col" style="gap:8px"><span class="lab-m">Outro</span><div class="emptybox">Nenhuma informação adicionada</div><button class="addlink" onclick="go('s-vit')"><i class="lu" data-i="plus" data-s="16" data-c="#226ebf" data-w="1.5"></i>Adicionar</button></div>
+      <div class="col" style="gap:8px"><span class="lab-m">Infrator</span><div class="emptybox">Nenhum infrator adicionado</div><button class="addlink" onclick="openForm('s-inf')"><i class="lu" data-i="plus" data-s="16" data-c="#226ebf" data-w="1.5"></i>Adicionar</button></div>
+      <div class="col" style="gap:8px"><span class="lab-m">Vítima</span><div class="emptybox">Nenhuma vítima adicionada</div><button class="addlink" onclick="openForm('s-vit')"><i class="lu" data-i="plus" data-s="16" data-c="#226ebf" data-w="1.5"></i>Adicionar</button></div>
+      <div class="col" style="gap:8px"><span class="lab-m">Testemunha</span><div class="emptybox">Nenhuma testemunha adicionada</div><button class="addlink" onclick="openForm('s-test')"><i class="lu" data-i="plus" data-s="16" data-c="#226ebf" data-w="1.5"></i>Adicionar</button></div>
+      <div class="col" style="gap:8px"><span class="lab-m">Outro</span><div class="emptybox">Nenhuma informação adicionada</div><button class="addlink" onclick="openForm('s-outro')"><i class="lu" data-i="plus" data-s="16" data-c="#226ebf" data-w="1.5"></i>Adicionar</button></div>
     </div>
     <!-- TAB ITENS -->
     <div id="t-itens" class="col" style="display:none;padding:16px;gap:16px">
-      <div class="col" style="gap:8px"><span class="lab-m">Veículos</span><div class="emptybox">Nenhum veículo adicionado</div><button class="addlink" onclick="go('s-danos')"><i class="lu" data-i="plus" data-s="16" data-c="#226ebf" data-w="1.5"></i>Adicionar</button></div>
-      <div class="col" style="gap:8px"><span class="lab-m">Quantitativos</span><div class="card" style="border-width:1px;border-color:var(--b2);padding:12px;display:flex;flex-direction:column;gap:8px"><span class="lab-s" style="color:var(--c1)">Nenhuma informação adicionada</span><div class="row" style="justify-content:flex-end"><button class="btn sec" style="height:28px;padding:4px 12px;font-size:12px;border-color:var(--b2)">Editar</button></div></div></div>
-      <div class="col" style="gap:8px"><span class="lab-m">Infrações de trânsito</span><div class="emptybox">Nenhuma infração adicionada</div><button class="addlink"><i class="lu" data-i="plus" data-s="16" data-c="#226ebf" data-w="1.5"></i>Adicionar</button></div>
+      <div class="col" style="gap:8px"><span class="lab-m">Veículos</span><div class="emptybox">Nenhum veículo adicionado</div><button class="addlink" onclick="openForm('s-bveic')"><i class="lu" data-i="plus" data-s="16" data-c="#226ebf" data-w="1.5"></i>Adicionar</button></div>
+      <div class="col" style="gap:8px"><span class="lab-m">Quantitativos</span><div class="card" style="border-width:1px;border-color:var(--b2);padding:12px;display:flex;flex-direction:column;gap:8px"><span class="lab-s" style="color:var(--c1)">Nenhuma informação adicionada</span><div class="row" style="justify-content:flex-end"><button class="btn sec" style="height:28px;padding:4px 12px;font-size:12px;border-color:var(--b2)" onclick="go('s-quant')">Editar</button></div></div></div>
+      <div class="col" style="gap:8px"><span class="lab-m">Infrações de trânsito</span><div class="emptybox">Nenhuma infração adicionada</div><button class="addlink" onclick="openForm('s-infr')"><i class="lu" data-i="plus" data-s="16" data-c="#226ebf" data-w="1.5"></i>Adicionar</button></div>
     </div>
   </div>
   <div class="bottom"><div class="cta"><button class="btn sec" onclick="bolPrev()">Voltar</button><button class="btn pri" id="bol-next" onclick="bolNext()">Próximo</button></div></div>
 </section>
 
-<!-- ================= ENVOLVIDO (Outro / Vítima) ================= -->
-<section class="screen" id="s-vit">
+<!-- ================= INFRATOR ================= -->
+<section class="screen" id="s-inf">
   <div class="sb"></div>
-  <div class="hdr" data-title="Outro"></div>
+  <div class="hdr" data-title="Infrator"></div>
   <div class="body">
-    <div class="col" style="padding:24px 16px;gap:16px">
-      <div class="card2" style="border-color:var(--b3)"><h3>Situação</h3><div class="row sp"><span class="lab-s">Situação real</span><div class="inp" style="width:155px"><span class="v">Animal atropelado</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987"></i></div></div></div>
-      <div style="background:#fff;border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:24px">
-        <h3 class="row sp lab-m">Envolvidos <i class="lu" data-i="chevron-up" data-s="20" data-c="#898987"></i></h3>
-        <div class="row sp" style="height:48px"><span class="lab-s">Está presente?</span><div class="seg" style="width:197px"><span class="on" style="flex:1">Sim</span><span style="flex:1">Não</span></div></div>
-        <div class="col" style="gap:24px">
-          <div class="row" style="gap:12px;align-items:flex-end"><div class="field" style="flex:1"><span class="fl">Nome</span><div class="inp"><span class="v">Camila Fernandez Dias</span></div></div><div class="inp" style="width:44px;padding:12px;justify-content:center"><i class="lu" data-i="camera" data-s="20" data-c="#3d3d3c"></i></div></div>
-          <div class="row" style="gap:12px;align-items:flex-end;position:relative"><div class="field" style="flex:1"><span class="fl">Documento</span><div class="inp"><span class="v">12345678900</span></div></div><div class="inp" style="width:44px;padding:12px;justify-content:center"><i class="lu" data-i="camera" data-s="20" data-c="#3d3d3c"></i></div><span class="cnt" style="position:absolute;right:6px;top:28px;width:16px;height:16px;border-radius:40px;background:var(--blue);color:#fbfcfd;font-weight:600;font-size:10px;display:flex;align-items:center;justify-content:center">1</span></div>
-          <div class="row" style="gap:4px;align-items:flex-end"><div class="field" style="flex:1"><span class="fl">Data de nascimento</span><div class="inp"><span class="v">08/06/1993</span><i class="lu" data-i="calendar-days" data-s="20" data-c="#3d3d3c" data-w="1.5"></i></div></div><div class="inp" style="width:50px;padding:12px;justify-content:center"><span>32</span></div></div>
-          <div class="field"><span class="fl">Telefone</span><div class="inp"><span class="v">(51)91234-5678</span></div></div>
-          <div class="row" style="gap:12px;align-items:flex-end"><div class="field" style="flex:1"><span class="fl">Endereço</span><div class="inp"><span class="v">Rua das Flores, nº 120</span></div></div><div class="inp" style="width:44px;padding:12px;justify-content:center"><i class="lu" data-i="map-pin" data-s="20" data-c="#3d3d3c"></i></div></div>
+    <div class="col" style="padding:16px 12px;gap:12px">
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Dados pessoais <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="field"><span class="nl">Nome completo</span><div class="row" style="gap:8px"><div class="inp ph ffill fx" data-ph="Digite o nome completo" data-fill="Carlos Eduardo Lima" onclick="fFill(this)"><span class="v">Digite o nome completo</span></div><div class="inp sqb"><i class="lu" data-i="paperclip" data-s="20" data-c="#3d3d3c" data-w="1.5"></i></div></div></div>
+          <div class="field"><span class="nl">Data de nascimento</span><div class="row" style="gap:8px"><div class="inp ph ffill fx" data-ph="00/00/0000" data-fill="08/06/1993" data-age="33" onclick="fFill(this)"><span class="v">00/00/0000</span><i class="lu" data-i="calendar-days" data-s="20" data-c="#3d3d3c" data-w="1.5"></i></div><div class="inp sqb"><span data-agebox="1">-</span></div></div></div>
+          <div class="frow"><span class="nl">Sexo</span><div class="inp fsel ph" data-ph="Selecione" data-def="" data-opts="Masculino|Feminino|Não informado" onclick="openSel(this)"><span class="v">Selecione</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987" data-w="1.5"></i></div></div>
+          <div class="frow"><span class="nl">Identidade de gênero</span><div class="inp fsel ph" data-ph="Selecione" data-def="" data-opts="Cisgênero|Transgênero|Não binário|Não informado" onclick="openSel(this)"><span class="v">Selecione</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987" data-w="1.5"></i></div></div>
+          <div class="frow"><span class="nl">Orientação sexual</span><div class="inp fsel ph" data-ph="Selecione" data-def="" data-opts="Heterossexual|Homossexual|Bissexual|Outra|Não informado" onclick="openSel(this)"><span class="v">Selecione</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987" data-w="1.5"></i></div></div>
+          <div class="frow"><span class="nl">Raça/cor</span><div class="inp fsel ph" data-ph="Selecione" data-def="" data-opts="Branca|Preta|Parda|Amarela|Indígena|Não informado" onclick="openSel(this)"><span class="v">Selecione</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987" data-w="1.5"></i></div></div>
+          <div class="field"><span class="nl">Nome da mãe</span><div class="inp ph ffill" data-ph="Ex. Maria da Silva" data-fill="Maria da Silva" onclick="fFill(this)"><span class="v">Ex. Maria da Silva</span></div></div>
         </div>
-        <div class="row sp" style="height:48px"><span class="lab-s">Estado</span><div class="seg" style="width:197px"><span style="flex:1">Sóbrio</span><span class="on" style="flex:1">Alterado</span></div></div>
-        <div class="row sp" style="height:48px"><span class="lab-s">Periculosidade</span><div class="seg" style="width:197px"><span class="on" style="flex:1">Baixo</span><span style="flex:1">Médio</span><span style="flex:1">Alto</span></div></div>
-        <div class="row sp"><span class="lab-s">Tipo de arma</span><div class="inp ph" style="width:197px"><span class="v">Selecione</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987"></i></div></div>
-        <div class="row sp"><span class="lab-s">Encaminhado</span><div class="inp" style="width:197px"><span class="v">Detido</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987"></i></div></div>
-        <div class="addbtn"><i class="lu" data-i="plus" data-s="20" data-c="#898987"></i>Adicionar</div>
       </div>
-      <div class="card2" style="border-color:var(--b3)"><h3>Relato</h3><div class="inp ta"><span class="v" style="white-space:normal">Animal atropelado na Rua das Flores, nº 120, às 02:15.</span></div></div>
-      <div class="card2" style="border-color:var(--b3)"><h3>Observação</h3><div class="inp ta" style="min-height:84px"><span class="v" style="white-space:normal">Mulher atropelou um cachorro andando em alta velocidade, animal ferido. Mulher com sinais de embriaguez.</span></div></div>
-      <div class="card2" style="border-color:var(--b3)"><h3>Encaminhamento</h3><div class="row sp"><span class="lab-s">Encaminhado</span><div class="inp" style="width:119px"><span class="v">Delegacia</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987"></i></div></div><div class="inp"><span class="v">Delegacia de Policia Civil de Canela</span></div></div>
-      <div class="card2"><h3>Anexos</h3><div class="emptyrow" style="background:#fff;color:var(--c2)">Nenhum anexo adicionado</div></div>
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Identificação Civil <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="frow"><span class="nl">Tipo de documento</span><div class="inp fsel ph" data-ph="Selecione" data-def="" data-opts="CPF|RG|CNH|Passaporte|Outro" onclick="openSel(this)"><span class="v">Selecione</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987" data-w="1.5"></i></div></div>
+          <div class="field"><span class="nl">Número do documento *</span><div class="row" style="gap:8px"><div class="inp ph ffill fx" data-ph="000.000.000-00" data-fill="123.456.789-00" onclick="fFill(this)"><span class="v">000.000.000-00</span></div><div class="inp sqb"><i class="lu" data-i="paperclip" data-s="20" data-c="#3d3d3c" data-w="1.5"></i></div></div></div>
+          <div class="field"><span class="nl">Nome/Sigla do órgão emissor</span><div class="inp ph ffill" data-ph="Ex. SSP" data-fill="SSP" onclick="fFill(this)"><span class="v">Ex. SSP</span></div></div>
+        </div>
+      </div>
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Condição na ocorrência <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="frow"><span class="nl">Envolvimento</span><div class="inp fsel" data-ph="Selecione" data-def="Infrator" data-opts="Infrator|Vítima|Testemunha|Outro" onclick="openSel(this)"><span class="v">Infrator</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987" data-w="1.5"></i></div></div>
+          <div class="frow"><span class="nl">Mandado</span><div class="seg2" data-def="Não" data-en="inf-mand"><span class="" onclick="segPick(this)">Sim</span><span class="on" onclick="segPick(this)">Não</span></div></div>
+          <div class="field"><span class="nl">Número do mandado</span><div class="inp ph ffill fdis" id="inf-mand" data-ph="000000" data-fill="000123" onclick="fFill(this)"><span class="v">000000</span></div></div>
+        </div>
+      </div>
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Anexos <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="col" style="gap:8px"><div class="anxbox">Nenhum anexo adicionado</div><div class="anxbtn" onclick="anexar(this)"><i class="lu" data-i="paperclip" data-s="20" data-c="#898987" data-w="1.5"></i><span>Anexar arquivo</span></div></div>
+        </div>
+      </div>
     </div>
   </div>
   <div class="bottom"><div class="cta"><button class="btn sec" onclick="back()">Voltar</button><button class="btn pri" onclick="back()">Salvar</button></div></div>
 </section>
 
-<!-- ================= DANOS — VEÍCULO ================= -->
-<section class="screen" id="s-danos">
+<!-- ================= VÍTIMA ================= -->
+<section class="screen" id="s-vit">
+  <div class="sb"></div>
+  <div class="hdr" data-title="Vítima"></div>
+  <div class="body">
+    <div class="col" style="padding:16px 12px;gap:12px">
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Situação da Vítima <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="frow"><span class="nl">Estado</span><div class="inp fsel ph" data-ph="Selecione" data-def="" data-opts="Bem|Ferida|Gravemente ferida|Inconsciente|Óbito" onclick="openSel(this)"><span class="v">Selecione</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987" data-w="1.5"></i></div></div>
+        </div>
+      </div>
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Dados pessoais <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="field"><span class="nl">Nome completo</span><div class="row" style="gap:8px"><div class="inp ph ffill fx" data-ph="Digite o nome completo" data-fill="Camila Fernandez Dias" onclick="fFill(this)"><span class="v">Digite o nome completo</span></div><div class="inp sqb"><i class="lu" data-i="paperclip" data-s="20" data-c="#3d3d3c" data-w="1.5"></i></div></div></div>
+          <div class="field"><span class="nl">Data de nascimento</span><div class="row" style="gap:8px"><div class="inp ph ffill fx" data-ph="00/00/0000" data-fill="08/06/1993" data-age="33" onclick="fFill(this)"><span class="v">00/00/0000</span><i class="lu" data-i="calendar-days" data-s="20" data-c="#3d3d3c" data-w="1.5"></i></div><div class="inp sqb"><span data-agebox="1">-</span></div></div></div>
+          <div class="frow"><span class="nl">Sexo</span><div class="inp fsel ph" data-ph="Selecione" data-def="" data-opts="Masculino|Feminino|Não informado" onclick="openSel(this)"><span class="v">Selecione</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987" data-w="1.5"></i></div></div>
+          <div class="frow"><span class="nl">Identidade de gênero</span><div class="inp fsel ph" data-ph="Selecione" data-def="" data-opts="Cisgênero|Transgênero|Não binário|Não informado" onclick="openSel(this)"><span class="v">Selecione</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987" data-w="1.5"></i></div></div>
+          <div class="frow"><span class="nl">Orientação sexual</span><div class="inp fsel ph" data-ph="Selecione" data-def="" data-opts="Heterossexual|Homossexual|Bissexual|Outra|Não informado" onclick="openSel(this)"><span class="v">Selecione</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987" data-w="1.5"></i></div></div>
+          <div class="frow"><span class="nl">Raça/cor</span><div class="inp fsel ph" data-ph="Selecione" data-def="" data-opts="Branca|Preta|Parda|Amarela|Indígena|Não informado" onclick="openSel(this)"><span class="v">Selecione</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987" data-w="1.5"></i></div></div>
+          <div class="frow"><span class="nl">Tipo de documento</span><div class="inp fsel ph" data-ph="Selecione" data-def="" data-opts="CPF|RG|CNH|Passaporte|Outro" onclick="openSel(this)"><span class="v">Selecione</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987" data-w="1.5"></i></div></div>
+          <div class="field"><span class="nl">Documento *</span><div class="row" style="gap:8px"><div class="inp ph ffill fx" data-ph="000.000.000-00" data-fill="123.456.789-00" onclick="fFill(this)"><span class="v">000.000.000-00</span></div><div class="inp sqb"><i class="lu" data-i="paperclip" data-s="20" data-c="#3d3d3c" data-w="1.5"></i></div></div></div>
+          <div class="field"><span class="nl">Nome da mãe</span><div class="inp ph ffill" data-ph="Ex. Maria da Silva" data-fill="Maria da Silva" onclick="fFill(this)"><span class="v">Ex. Maria da Silva</span></div></div>
+        </div>
+      </div>
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Relato <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="field"><div class="inp ph ffill ta" style="min-height:84px" data-ph="Digite o relato" data-fill="Relata que presenciou o fato e permaneceu no local até a chegada da equipe." onclick="fFill(this)"><span class="v" style="white-space:normal">Digite o relato</span></div></div>
+        </div>
+      </div>
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Observação <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="field"><div class="inp ph ffill ta" style="min-height:110px" data-ph="Digite as observações do envolvido" data-fill="Colaborou com a equipe durante o atendimento." onclick="fFill(this)"><span class="v" style="white-space:normal">Digite as observações do envolvido</span></div></div>
+        </div>
+      </div>
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Encaminhamento <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="frow"><span class="nl">Encaminhado</span><div class="inp fsel ph" data-ph="Selecione" data-def="" data-opts="Delegacia|Hospital|Conselho Tutelar|Liberado no local|Outro" onclick="openSel(this)"><span class="v">Selecione</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987" data-w="1.5"></i></div></div>
+          <div class="field"><div class="inp ph ffill ta" style="min-height:68px" data-ph="Digite o local de encaminhamento" data-fill="Delegacia de Polícia Civil de Montenegro" onclick="fFill(this)"><span class="v" style="white-space:normal">Digite o local de encaminhamento</span></div></div>
+        </div>
+      </div>
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Anexos <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="col" style="gap:8px"><div class="anxbox">Nenhum anexo adicionado</div><div class="anxbtn" onclick="anexar(this)"><i class="lu" data-i="paperclip" data-s="20" data-c="#898987" data-w="1.5"></i><span>Anexar arquivo</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="bottom"><div class="cta"><button class="btn sec" onclick="back()">Voltar</button><button class="btn pri" onclick="back()">Salvar</button></div></div>
+</section>
+
+<!-- ================= TESTEMUNHA ================= -->
+<section class="screen" id="s-test">
+  <div class="sb"></div>
+  <div class="hdr" data-title="Testemunha"></div>
+  <div class="body">
+    <div class="col" style="padding:16px 12px;gap:12px">
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Situação <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="frow"><span class="nl">Estado</span><div class="inp fsel ph" data-ph="Selecione" data-def="" data-opts="Bem|Ferida|Gravemente ferida|Inconsciente|Óbito" onclick="openSel(this)"><span class="v">Selecione</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987" data-w="1.5"></i></div></div>
+        </div>
+      </div>
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Envolvidos <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="frow"><span class="nl">Está presente?</span><div class="seg2" data-def="Sim"><span class="on" onclick="segPick(this)">Sim</span><span class="" onclick="segPick(this)">Não</span></div></div>
+          <div class="field"><span class="nl">Nome</span><div class="row" style="gap:8px"><div class="inp ph ffill fx" data-ph="Digite o nome completo" data-fill="Marcos Vinícius Rocha" onclick="fFill(this)"><span class="v">Digite o nome completo</span></div><div class="inp sqb"><i class="lu" data-i="paperclip" data-s="20" data-c="#3d3d3c" data-w="1.5"></i></div></div></div>
+          <div class="frow"><span class="nl">Tipo de documento</span><div class="inp fsel ph" data-ph="Selecione" data-def="" data-opts="CPF|RG|CNH|Passaporte|Outro" onclick="openSel(this)"><span class="v">Selecione</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987" data-w="1.5"></i></div></div>
+          <div class="field"><span class="nl">Documento *</span><div class="row" style="gap:8px"><div class="inp ph ffill fx" data-ph="000.000.000-00" data-fill="123.456.789-00" onclick="fFill(this)"><span class="v">000.000.000-00</span></div><div class="inp sqb"><i class="lu" data-i="paperclip" data-s="20" data-c="#3d3d3c" data-w="1.5"></i></div></div></div>
+          <div class="field"><span class="nl">Data de nascimento</span><div class="row" style="gap:8px"><div class="inp ph ffill fx" data-ph="00/00/0000" data-fill="08/06/1993" data-age="33" onclick="fFill(this)"><span class="v">00/00/0000</span><i class="lu" data-i="calendar-days" data-s="20" data-c="#3d3d3c" data-w="1.5"></i></div><div class="inp sqb"><span data-agebox="1">-</span></div></div></div>
+          <div class="field"><span class="nl">Telefone</span><div class="inp ph ffill" data-ph="(00) 00000-0000" data-fill="(51) 91234-5678" onclick="fFill(this)"><span class="v">(00) 00000-0000</span></div></div>
+          <div class="field"><span class="nl">Endereço</span><div class="row" style="gap:8px"><div class="inp ph ffill fx" data-ph="Digite o endereço" data-fill="Rua das Flores, nº 120" onclick="fFill(this)"><span class="v">Digite o endereço</span></div><div class="inp sqb"><i class="lu" data-i="map-pin" data-s="20" data-c="#3d3d3c" data-w="1.5"></i></div></div></div>
+        </div>
+      </div>
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Relato <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="field"><div class="inp ph ffill ta" style="min-height:84px" data-ph="Digite o relato" data-fill="Relata que presenciou o fato e permaneceu no local até a chegada da equipe." onclick="fFill(this)"><span class="v" style="white-space:normal">Digite o relato</span></div></div>
+        </div>
+      </div>
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Observação <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="field"><div class="inp ph ffill ta" style="min-height:110px" data-ph="Digite as observações do envolvido" data-fill="Colaborou com a equipe durante o atendimento." onclick="fFill(this)"><span class="v" style="white-space:normal">Digite as observações do envolvido</span></div></div>
+        </div>
+      </div>
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Encaminhamento <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="frow"><span class="nl">Encaminhado</span><div class="inp fsel ph" data-ph="Selecione" data-def="" data-opts="Delegacia|Hospital|Conselho Tutelar|Liberado no local|Outro" onclick="openSel(this)"><span class="v">Selecione</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987" data-w="1.5"></i></div></div>
+          <div class="field"><div class="inp ph ffill ta" style="min-height:68px" data-ph="Digite o local de encaminhamento" data-fill="Delegacia de Polícia Civil de Montenegro" onclick="fFill(this)"><span class="v" style="white-space:normal">Digite o local de encaminhamento</span></div></div>
+        </div>
+      </div>
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Anexos <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="col" style="gap:8px"><div class="anxbox">Nenhum anexo adicionado</div><div class="anxbtn" onclick="anexar(this)"><i class="lu" data-i="paperclip" data-s="20" data-c="#898987" data-w="1.5"></i><span>Anexar arquivo</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="bottom"><div class="cta"><button class="btn sec" onclick="back()">Voltar</button><button class="btn pri" onclick="back()">Salvar</button></div></div>
+</section>
+
+<!-- ================= OUTRO ================= -->
+<section class="screen" id="s-outro">
+  <div class="sb"></div>
+  <div class="hdr" data-title="Outro"></div>
+  <div class="body">
+    <div class="col" style="padding:16px 12px;gap:12px">
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Situação <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="frow"><span class="nl">Estado</span><div class="inp fsel ph" data-ph="Selecione" data-def="" data-opts="Bem|Ferida|Gravemente ferida|Inconsciente|Óbito" onclick="openSel(this)"><span class="v">Selecione</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987" data-w="1.5"></i></div></div>
+        </div>
+      </div>
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Envolvidos <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="frow"><span class="nl">Está presente?</span><div class="seg2" data-def="Sim"><span class="on" onclick="segPick(this)">Sim</span><span class="" onclick="segPick(this)">Não</span></div></div>
+          <div class="field"><span class="nl">Nome</span><div class="row" style="gap:8px"><div class="inp ph ffill fx" data-ph="Digite o nome completo" data-fill="Juliana Prates" onclick="fFill(this)"><span class="v">Digite o nome completo</span></div><div class="inp sqb"><i class="lu" data-i="paperclip" data-s="20" data-c="#3d3d3c" data-w="1.5"></i></div></div></div>
+          <div class="frow"><span class="nl">Tipo de documento</span><div class="inp fsel ph" data-ph="Selecione" data-def="" data-opts="CPF|RG|CNH|Passaporte|Outro" onclick="openSel(this)"><span class="v">Selecione</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987" data-w="1.5"></i></div></div>
+          <div class="field"><span class="nl">Documento *</span><div class="row" style="gap:8px"><div class="inp ph ffill fx" data-ph="000.000.000-00" data-fill="123.456.789-00" onclick="fFill(this)"><span class="v">000.000.000-00</span></div><div class="inp sqb"><i class="lu" data-i="paperclip" data-s="20" data-c="#3d3d3c" data-w="1.5"></i></div></div></div>
+          <div class="field"><span class="nl">Data de nascimento</span><div class="row" style="gap:8px"><div class="inp ph ffill fx" data-ph="00/00/0000" data-fill="08/06/1993" data-age="33" onclick="fFill(this)"><span class="v">00/00/0000</span><i class="lu" data-i="calendar-days" data-s="20" data-c="#3d3d3c" data-w="1.5"></i></div><div class="inp sqb"><span data-agebox="1">-</span></div></div></div>
+          <div class="field"><span class="nl">Telefone</span><div class="inp ph ffill" data-ph="(00) 00000-0000" data-fill="(51) 91234-5678" onclick="fFill(this)"><span class="v">(00) 00000-0000</span></div></div>
+          <div class="field"><span class="nl">Endereço</span><div class="row" style="gap:8px"><div class="inp ph ffill fx" data-ph="Digite o endereço" data-fill="Rua das Flores, nº 120" onclick="fFill(this)"><span class="v">Digite o endereço</span></div><div class="inp sqb"><i class="lu" data-i="map-pin" data-s="20" data-c="#3d3d3c" data-w="1.5"></i></div></div></div>
+        </div>
+      </div>
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Relato <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="field"><div class="inp ph ffill ta" style="min-height:84px" data-ph="Digite o relato" data-fill="Relata que presenciou o fato e permaneceu no local até a chegada da equipe." onclick="fFill(this)"><span class="v" style="white-space:normal">Digite o relato</span></div></div>
+        </div>
+      </div>
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Observação <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="field"><div class="inp ph ffill ta" style="min-height:110px" data-ph="Digite as observações do envolvido" data-fill="Colaborou com a equipe durante o atendimento." onclick="fFill(this)"><span class="v" style="white-space:normal">Digite as observações do envolvido</span></div></div>
+        </div>
+      </div>
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Encaminhamento <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="frow"><span class="nl">Encaminhado</span><div class="inp fsel ph" data-ph="Selecione" data-def="" data-opts="Delegacia|Hospital|Conselho Tutelar|Liberado no local|Outro" onclick="openSel(this)"><span class="v">Selecione</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987" data-w="1.5"></i></div></div>
+          <div class="field"><div class="inp ph ffill ta" style="min-height:68px" data-ph="Digite o local de encaminhamento" data-fill="Delegacia de Polícia Civil de Montenegro" onclick="fFill(this)"><span class="v" style="white-space:normal">Digite o local de encaminhamento</span></div></div>
+        </div>
+      </div>
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Anexos <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="col" style="gap:8px"><div class="anxbox">Nenhum anexo adicionado</div><div class="anxbtn" onclick="anexar(this)"><i class="lu" data-i="paperclip" data-s="20" data-c="#898987" data-w="1.5"></i><span>Anexar arquivo</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="bottom"><div class="cta"><button class="btn sec" onclick="back()">Voltar</button><button class="btn pri" onclick="back()">Salvar</button></div></div>
+</section>
+
+<!-- ================= VEÍCULO ================= -->
+<section class="screen" id="s-bveic">
   <div class="sb"></div>
   <div class="hdr" data-title="Veículo"></div>
   <div class="body">
-    <div class="col" style="padding:24px 16px;gap:16px">
-      <div class="card2"><h3 class="row sp">Condições do veículo <i class="lu" data-i="chevron-up" data-s="20" data-c="#898987"></i></h3>
-        <div class="row sp" style="height:48px"><span class="lab-s">Houve Dano</span><div class="seg" style="width:197px"><span class="on" style="flex:1">Sim</span><span style="flex:1">Não</span></div></div>
-        <div class="row sp"><span class="lab-s">Especificar monta</span><div class="inp ph" style="width:155px"><span class="v">Não especificado</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987"></i></div></div>
-        <div class="field"><span class="fl">Descrição do dano</span><div class="inp ta ph" style="min-height:84px;justify-content:space-between"><span class="v" style="white-space:normal">Insira uma descrição para o dano</span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAACE4AAAhOAFFljFgAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAuBJREFUeAHtWuGV2jAMFn3939uAbNDboN4ANiAbcBtwG8AG3E1QOkHSCWCD0AlyG6jyQ26ESRwHrHDXd997fklsy5ZkSbYFAJ+4LyagBER8oEfOnz8nk8kf+Cgg5jMqR2xQsUDJ8QV0MKMyFd8ZlQUMBAmd2wJjgyYt8BLFwDFyQdspvNYKPEbWhZB1vJ8huQCkLUMPZ+9HKs55H7gtKb5CenwX7yWcIp0zAcN1rWB7z0RfB0NtLmIeKaK9gBY8+595tlwE6HKMxz+f0PABI94PVHbi+zF1OE1qQp6NH9zmRfX2acOqZd46c+nTWrOgfgBN+DXQKKMUNNaEXkEDxMBGLPO2o/45cqxnQbPq6pfahKQDS9MpxfsPeI+wtu052kNMW2C8qI0sGaz9iwn3Le0H0W4ix8xHYZ4nk3a+Gdp+V+Dl6dO09JErVFOZwj3Bdm1Ys7VgrgrQ+EfsDY+hctTuYtiGtwK7YQJjmABd4QSCVPAYrjGMKmZyHvOI/SioPOEQgfCk5adIhi32VNZ4hdZYkDWP0YdaCDTtGtB3xDZUPOkcE9otK86OuY0QqGqdmyqXHZ23eIrH+o7W8JIJgdqUunR9Y48Sb1S+wXiw8zmFYRQFL2OfCe1ZK1omtOFV7zOhoB9YUyow3omvCn3Y7CFDnHg5SHE8iROoDxWmC6OO4RUq7Atr1NvIVniHnXntaTT2KFEz7TgMh4An36lDq4Dn2q8w0WEuyY2M7qhHesh76rylm6z7NUqyFwfkJlHhQnMTcOCVDhNfKVMwX+J5hMgj6ApBMxP1czkWaALDGbJFD+1K9N2I+pe2+hRInVb5Ld5n4l1mpnegDV6FwjOhWD+Q4dR+Z3IJYSzglXkZT/AFRiZ3r0VnblTkKnFgLrKEJqdpn/KHRH3zuRV4uePK44OBjwBsP4rXoACt38gOkXU3Q0uAXWTd+wReXk+tL6ikEjX/apBBs5m9UiR7g0/8h/gLzjrs/cCCz9gAAAAASUVORK5CYII=" style="width:16px;height:16px;filter:invert(55%) sepia(60%) saturate(500%) hue-rotate(160deg)" alt=""></div></div>
+    <div class="col" style="padding:16px 12px;gap:12px">
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Condições do veículo <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="frow"><span class="nl">Houve Dano</span><div class="seg2" data-def="Não" data-en="veic-monta"><span class="" onclick="segPick(this)">Sim</span><span class="on" onclick="segPick(this)">Não</span></div></div>
+          <div class="frow"><span class="nl">Especificar monta</span><div class="inp fsel ph fdis" id="veic-monta" data-ph="Selecione" data-def="" data-opts="Pequena monta|Média monta|Grande monta" onclick="openSel(this)"><span class="v">Selecione</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987" data-w="1.5"></i></div></div>
+          <div class="field"><span class="nl" style="font-weight:600">Descrição do dano</span><div class="inp ph ffill ta" style="min-height:110px" data-ph="Digite as informações para registro" data-fill="Amassado na lateral direita e para-choque traseiro quebrado." onclick="fFill(this)"><span class="v" style="white-space:normal">Digite as informações para registro</span></div></div>
+        </div>
       </div>
-      <div class="card2"><h3 class="row sp">Identificação do veículo <i class="lu" data-i="chevron-up" data-s="20" data-c="#898987"></i></h3>
-        <div class="row" style="gap:12px;align-items:flex-end;position:relative"><div class="field" style="flex:1"><span class="fl">Documento veículo <span class="muted" style="font-weight:400">(Opcional)</span></span><div class="inp"><span class="v">00012345678</span></div></div><div class="inp" style="width:44px;justify-content:center"><i class="lu" data-i="camera" data-s="20" data-c="#3d3d3c"></i></div><span style="position:absolute;right:6px;top:28px;width:16px;height:16px;border-radius:40px;background:var(--blue);color:#fbfcfd;font-weight:600;font-size:10px;display:flex;align-items:center;justify-content:center">1</span></div>
-        <div class="field"><span class="fl">Placa</span><div class="inp"><span class="v">FIC-4R58</span></div></div>
-        <div class="row" style="gap:12px;align-items:flex-end"><div class="field" style="flex:1"><span class="fl">Modelo</span><div class="inp"><span class="v">Ford KA</span></div></div><div class="inp" style="width:44px;justify-content:center"><i class="lu" data-i="camera" data-s="20" data-c="#3d3d3c"></i></div></div>
-        <div class="field"><span class="fl">Marca</span><div class="inp"><span class="v">Ford</span></div></div>
-        <div class="field"><span class="fl">Tipo de Veículo</span><div class="inp"><span class="v">Sedan médio</span></div></div>
-        <div class="field"><span class="fl">Chassi</span><div class="inp ph"><span class="v">Digite o chassi</span></div></div>
-        <div class="field"><span class="fl">Cor do veículo</span><div class="inp" style="background:var(--disabled);color:var(--c3)"><span class="v">Vermelho</span></div></div>
-        <div class="row sp" style="height:32px"><span class="lab-s">Cor conforme cadastro?</span><div class="seg" style="width:135px"><span style="flex:1">Sim</span><span class="on" style="flex:1">Não</span></div></div>
-        <div class="field"><span class="fl">Cor</span><div class="inp ph"><span class="v">Descreva a nova cor do veículo</span></div></div>
-        <div class="field"><span class="fl">Restrição</span><div class="inp ph"><span class="v">Digite a restrição</span></div></div>
-        <div class="row sp" style="height:32px"><span class="lab-s" style="width:120px">Condições de deslocamento</span><div class="seg" style="width:135px"><span style="flex:1">Sim</span><span class="on" style="flex:1">Não</span></div></div>
-        <div class="row sp" style="height:32px"><span class="lab-s">Evadiu-se</span><div class="seg" style="width:135px"><span style="flex:1">Sim</span><span class="on" style="flex:1">Não</span></div></div>
-        <div class="field"><span class="fl">Características</span><div class="inp ph"><span class="v">Digite as características</span></div></div>
-        <div class="row sp"><span class="lab-s">Roubo ou furto</span><div class="inp ph" style="width:197px"><span class="v">Selecione</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987"></i></div></div>
-        <div class="row sp"><span class="lab-s">Envolvimento</span><div class="inp ph" style="width:197px"><span class="v">Selecione</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987"></i></div></div>
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Identificação do veículo <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="field"><span class="nl">Documento do veículo</span><div class="row" style="gap:8px"><div class="inp ph ffill fx" data-ph="Ex. 1234567890" data-fill="1234567890" onclick="fFill(this)"><span class="v">Ex. 1234567890</span></div><div class="inp sqb"><i class="lu" data-i="paperclip" data-s="20" data-c="#3d3d3c" data-w="1.5"></i></div></div></div>
+          <div class="field"><span class="nl">Placa</span><div class="inp ph ffill" data-ph="Ex. TDB1A23" data-fill="TDB1A23" onclick="fFill(this)"><span class="v">Ex. TDB1A23</span></div></div>
+          <div class="field"><span class="nl">Modelo</span><div class="row" style="gap:8px"><div class="inp ph ffill fx" data-ph="Ex. Gol" data-fill="Gol" onclick="fFill(this)"><span class="v">Ex. Gol</span></div><div class="inp sqb"><i class="lu" data-i="paperclip" data-s="20" data-c="#3d3d3c" data-w="1.5"></i></div></div></div>
+          <div class="field"><span class="nl">Marca</span><div class="inp ph ffill" data-ph="Ex. Volkswagen" data-fill="Volkswagen" onclick="fFill(this)"><span class="v">Ex. Volkswagen</span></div></div>
+          <div class="frow"><span class="nl">Tipo de veículo</span><div class="inp fsel ph" data-ph="Selecione" data-def="" data-opts="Automóvel|Motocicleta|Caminhonete|Caminhão|Ônibus|Outro" onclick="openSel(this)"><span class="v">Selecione</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987" data-w="1.5"></i></div></div>
+          <div class="field"><span class="nl">Chassi</span><div class="inp ph ffill" data-ph="Ex. 1234567890" data-fill="1234567890" onclick="fFill(this)"><span class="v">Ex. 1234567890</span></div></div>
+          <div class="frow"><span class="nl">Cor</span><div class="inp fsel ph" data-ph="Selecione" data-def="" data-opts="Branco|Preto|Prata|Cinza|Vermelho|Azul|Outra" onclick="openSel(this)"><span class="v">Selecione</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987" data-w="1.5"></i></div></div>
+          <div class="frow"><span class="nl">Cor conforme cadastro</span><div class="seg2" data-def="Sim"><span class="on" onclick="segPick(this)">Sim</span><span class="" onclick="segPick(this)">Não</span></div></div>
+          <div class="field"><span class="nl">Restrição</span><div class="inp ph ffill" data-ph="Digite a restrição" data-fill="Sem restrição" onclick="fFill(this)"><span class="v">Digite a restrição</span></div></div>
+          <div class="frow"><span class="nl">Condições de deslocamento</span><div class="seg2" data-def=""><span class="" onclick="segPick(this)">Sim</span><span class="" onclick="segPick(this)">Não</span></div></div>
+          <div class="frow"><span class="nl">Evadiu-se</span><div class="seg2" data-def=""><span class="" onclick="segPick(this)">Sim</span><span class="" onclick="segPick(this)">Não</span></div></div>
+          <div class="field"><span class="nl">Características</span><div class="inp ph ffill" data-ph="Digite as características" data-fill="Película escura e adesivo no vidro traseiro" onclick="fFill(this)"><span class="v">Digite as características</span></div></div>
+          <div class="frow"><span class="nl">Roubo ou furto</span><div class="seg2" data-def=""><span class="" onclick="segPick(this)">Sim</span><span class="" onclick="segPick(this)">Não</span></div></div>
+          <div class="frow"><span class="nl">Envolvimento</span><div class="inp fsel ph" data-ph="Selecione" data-def="" data-opts="Do infrator|Da vítima|De terceiro|Outro" onclick="openSel(this)"><span class="v">Selecione</span><i class="lu" data-i="chevron-down" data-s="20" data-c="#898987" data-w="1.5"></i></div></div>
+        </div>
       </div>
-      <div class="card2"><h3 class="row sp">Condutor <i class="lu" data-i="chevron-up" data-s="20" data-c="#898987"></i></h3><div class="row sp" style="height:32px"><span class="lab-s">Evadiu-se</span><div class="seg" style="width:135px"><span style="flex:1">Sim</span><span class="on" style="flex:1">Não</span></div></div></div>
-      <div class="card2"><h3>Observação</h3><div class="inp ta" style="min-height:84px"><span class="v" style="white-space:normal">Após colisão entre os veículos de Adriano Silva (suspeito) e o requerente, o sr. João Silva foi ameaçado por arma de fogo.</span></div><div class="row" style="gap:8px;height:36px;padding:8px;border:1px solid var(--b3);border-radius:8px;width:112px"><i class="lu" data-i="camera" data-s="16" data-c="#3d3d3c"></i><span class="lab-xs" style="color:var(--c2)">Inserir foto</span></div></div>
-      <div class="card2"><h3 class="row sp">Anexos <i class="lu" data-i="chevron-up" data-s="20" data-c="#898987"></i></h3><span class="p-xs">3 Anexo(s)</span>
-        <div class="col" style="gap:8px">
-          <div class="row" style="gap:8px;height:44px;padding:8px 12px;border:1px solid var(--b3);border-radius:8px"><i class="lu" data-i="paperclip" data-s="16" data-c="#898987"></i><div class="col" style="flex:1;overflow:hidden"><span class="lab-xs" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">documento_00012345678.jpg</span><span style="font-size:9px;color:var(--c3)">Capturado em 02/10/2025, 09:02</span></div><i class="lu" data-i="x" data-s="16" data-c="#898987"></i></div>
-          <div class="row" style="gap:8px;height:44px;padding:8px 12px;border:1px solid var(--b3);border-radius:8px"><i class="lu" data-i="paperclip" data-s="16" data-c="#898987"></i><div class="col" style="flex:1;overflow:hidden"><span class="lab-xs" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">documento_12345678900_1759...</span><span style="font-size:9px;color:var(--c3)">Capturado em 02/10/2025, 09:02</span></div><i class="lu" data-i="x" data-s="16" data-c="#898987"></i></div>
-          <div class="row" style="gap:8px;height:44px;padding:8px 12px;border:1px solid var(--b3);border-radius:8px"><i class="lu" data-i="paperclip" data-s="16" data-c="#898987"></i><div class="col" style="flex:1;overflow:hidden"><span class="lab-xs" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">modelo_12345678900_17594...</span><span style="font-size:9px;color:var(--c3)">Capturado em 02/10/2025, 09:02</span></div><i class="lu" data-i="x" data-s="16" data-c="#898987"></i></div>
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Condutor <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="frow"><span class="nl">Evadiu-se</span><div class="seg2" data-def=""><span class="" onclick="segPick(this)">Sim</span><span class="" onclick="segPick(this)">Não</span></div></div>
+        </div>
+      </div>
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Observação <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="field"><span class="nl">Observação</span><div class="inp ph ffill ta" style="min-height:110px" data-ph="Digite uma observação" data-fill="Veículo removido ao depósito pelo guincho." onclick="fFill(this)"><span class="v" style="white-space:normal">Digite uma observação</span></div></div>
+          <div class="anxbtn" onclick="anexar(this)"><i class="lu" data-i="paperclip" data-s="20" data-c="#898987" data-w="1.5"></i><span>Anexar arquivo</span></div>
+        </div>
+      </div>
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Anexos <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="col" style="gap:8px"><div class="anxbox">Nenhum anexo adicionado</div><div class="anxbtn" onclick="anexar(this)"><i class="lu" data-i="paperclip" data-s="20" data-c="#898987" data-w="1.5"></i><span>Anexar arquivo</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="bottom"><div class="cta"><button class="btn sec" onclick="back()">Voltar</button><button class="btn pri" onclick="back()">Salvar</button></div></div>
+</section>
+
+<!-- ================= QUANTITATIVOS ================= -->
+<section class="screen" id="s-quant">
+  <div class="sb"></div>
+  <div class="hdr" data-title="Quantitativos"></div>
+  <div class="body">
+    <div class="col" style="padding:16px 12px;gap:12px">
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Pessoas <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="field"><span class="nl">Pessoas abordadas</span><div class="inp ph ffill" data-ph="Digite a quantidade" data-fill="2" onclick="fFill(this)"><span class="v">Digite a quantidade</span></div></div>
+          <div class="field"><span class="nl">Menores encaminhados à delegacia</span><div class="inp ph ffill" data-ph="Digite a quantidade" data-fill="0" onclick="fFill(this)"><span class="v">Digite a quantidade</span></div></div>
+          <div class="field"><span class="nl">Maiores encaminhados à delegacia</span><div class="inp ph ffill" data-ph="Digite a quantidade" data-fill="1" onclick="fFill(this)"><span class="v">Digite a quantidade</span></div></div>
+          <div class="field"><span class="nl">Pessoas detidas</span><div class="inp ph ffill" data-ph="Digite a quantidade" data-fill="1" onclick="fFill(this)"><span class="v">Digite a quantidade</span></div></div>
+          <div class="field"><span class="nl">Menores apreendidos</span><div class="inp ph ffill" data-ph="Digite a quantidade" data-fill="0" onclick="fFill(this)"><span class="v">Digite a quantidade</span></div></div>
+        </div>
+      </div>
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Drogas <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="field"><span class="nl">Drogas apreendidas (kg)</span><div class="inp ph ffill" data-ph="Digite a quantidade" data-fill="0" onclick="fFill(this)"><span class="v">Digite a quantidade</span></div></div>
+          <div class="field"><span class="nl">Drogas apreendidas (g)</span><div class="inp ph ffill" data-ph="Digite a quantidade" data-fill="0" onclick="fFill(this)"><span class="v">Digite a quantidade</span></div></div>
+          <div class="field"><span class="nl">Drogas apreendidas (Porções)</span><div class="inp ph ffill" data-ph="Digite a quantidade" data-fill="0" onclick="fFill(this)"><span class="v">Digite a quantidade</span></div></div>
+        </div>
+      </div>
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Armas e munições <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="field"><span class="nl">Armas brancas apreendidas</span><div class="inp ph ffill" data-ph="Digite a quantidade" data-fill="0" onclick="fFill(this)"><span class="v">Digite a quantidade</span></div></div>
+          <div class="field"><span class="nl">Armas de fogo apreendidas</span><div class="inp ph ffill" data-ph="Digite a quantidade" data-fill="0" onclick="fFill(this)"><span class="v">Digite a quantidade</span></div></div>
+          <div class="field"><span class="nl">Munições apreendidas</span><div class="inp ph ffill" data-ph="Digite a quantidade" data-fill="0" onclick="fFill(this)"><span class="v">Digite a quantidade</span></div></div>
+        </div>
+      </div>
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Veículos <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="field"><span class="nl">Veículos abordados</span><div class="inp ph ffill" data-ph="Digite a quantidade" data-fill="1" onclick="fFill(this)"><span class="v">Digite a quantidade</span></div></div>
+          <div class="field"><span class="nl">Veículos apreendidos</span><div class="inp ph ffill" data-ph="Digite a quantidade" data-fill="0" onclick="fFill(this)"><span class="v">Digite a quantidade</span></div></div>
+          <div class="field"><span class="nl">Veículos recuperados</span><div class="inp ph ffill" data-ph="Digite a quantidade" data-fill="0" onclick="fFill(this)"><span class="v">Digite a quantidade</span></div></div>
+        </div>
+      </div>
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Objetos diversos <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="field"><span class="nl">Outros objetos apreendidos</span><div class="inp ph ffill" data-ph="Digite a quantidade" data-fill="1" onclick="fFill(this)"><span class="v">Digite a quantidade</span></div></div>
+          <div class="field"><span class="nl">Descrição dos objetos apreendidos</span><div class="inp ph ffill ta" style="min-height:110px" data-ph="Descrição dos objetos apreendidos" data-fill="Um aparelho celular sem nota fiscal." onclick="fFill(this)"><span class="v" style="white-space:normal">Descrição dos objetos apreendidos</span></div></div>
+          <div class="field"><span class="nl">Outros objetos recuperados</span><div class="inp ph ffill" data-ph="Digite a quantidade" data-fill="0" onclick="fFill(this)"><span class="v">Digite a quantidade</span></div></div>
+          <div class="field"><span class="nl">Descrição dos objetos recuperados</span><div class="inp ph ffill ta" style="min-height:110px" data-ph="Descrição dos objetos recuperados" data-fill="Nenhum objeto recuperado." onclick="fFill(this)"><span class="v" style="white-space:normal">Descrição dos objetos recuperados</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="bottom"><div class="cta"><button class="btn sec" onclick="back()">Voltar</button><button class="btn pri" onclick="back()">Salvar</button></div></div>
+</section>
+
+<!-- ================= INFRAÇÃO DE TRÂNSITO ================= -->
+<section class="screen" id="s-infr">
+  <div class="sb"></div>
+  <div class="hdr" data-title="Infração de trânsito"></div>
+  <div class="body">
+    <div class="col" style="padding:16px 12px;gap:12px">
+      <div class="ncard">
+        <h3 onclick="toggleSec(this)">Infração de trânsito <i class="lu" data-i="chevron-up" data-s="20" data-c="#3d3d3c"></i></h3>
+        <div class="nbody">
+          <div class="field"><span class="nl">Descrição da infração de trânsito</span><div class="inp ph ffill ta" style="min-height:110px" data-ph="Digite a descrição da infração" data-fill="Veículo estacionado sobre a faixa de pedestres." onclick="fFill(this)"><span class="v" style="white-space:normal">Digite a descrição da infração</span></div></div>
         </div>
       </div>
     </div>
@@ -1429,6 +1741,10 @@ textarea.efield{padding:6px 8px;resize:none}
   </div>
 </div>
 
+<!-- seletor de opções (formulários do boletim) -->
+<div class="ov" id="ov-sel" onclick="closeOv(event)">
+  <div class="sheet" style="padding:28px 0 16px" onclick="event.stopPropagation()"><span class="handle thin"></span><div id="sel-list"></div></div>
+</div>
 <!-- modal: usuário foragido -->
 <div class="ov" id="ov-foragido" onclick="closeOv(event)">
   <div class="modal fade" style="padding:16px" onclick="event.stopPropagation()">
@@ -1692,11 +2008,11 @@ function $(id){return document.getElementById(id)}
 function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
   const el=$(id); el.classList.add('on'); el.querySelector('.body')&&(el.querySelector('.body').scrollTop=0);
-  cur=id; document.querySelectorAll('.side a[data-go]').forEach(a=>a.classList.toggle('on',a.dataset.go===id));
+  const prev=cur; cur=id; document.querySelectorAll('.side a[data-go]').forEach(a=>a.classList.toggle('on',a.dataset.go===id));
   if(id==='s-dash') renderDash();
   if(id==='s-mapa') renderMap();
   if(id==='s-panic') renderPanic();
-  if(id==='s-bol'){ setBolTab(0); fillOcc(); }
+  if(id==='s-bol'){ setBolTab(['s-inf','s-vit','s-test','s-outro','s-bveic','s-quant','s-infr'].includes(prev)?bolTab:0); fillOcc(); }
   if(id==='s-rev') fillOcc();
 }
 function go(id){ closeOv(); if(id!==cur) hist.push(cur); show(id); }
@@ -2090,7 +2406,7 @@ function vincular(){ if(!(S.km&&S.driver)) return; S.vehicle=true; S.mode='veic'
 function fillKmF(){ $('kmf-inp').classList.remove('ph'); $('kmf-inp').querySelector('.v').textContent='95000'; $('btn-fim').className='btn pri'; }
 
 /* ---------- occurrence model & flow ---------- */
-const DEFAULT_OCC={code:'81',tipoCod:'',title:'Agressão',prio:'Alto',addr:'Rua das Flores, Centro',cidade:'Canela',rua:'Rua das Flores',bairro:'Centro',tipo:'Agressão',sit:'Suspeito armado',sit2:'Acidente de trânsito com evasão do local e suspeito armado.',desc:'A equipe foi acionada para atender a um acidente de trânsito na Rua das Flores, onde um dos veículos colidiu e o condutor fugiu em seguida, portando uma arma de fogo. Testemunhas informaram que o suspeito aparentava estar nervoso e ameaçou pessoas próximas antes de fugir em direção ao Centro.',sol:'Luiz Fernando Ribeiro',tel:'+55 51 12345-6789',doc:'123.456.789-00',clas:'Incidente',proto:'00000000000000081',coords:true};
+const DEFAULT_OCC={code:'81',tipoCod:'',title:'Agressão',prio:'Alto',addr:'Rua das Flores, Centro',cidade:'Canela',rua:'Rua das Flores',bairro:'Centro',tipo:'Agressão',sit:'Suspeito armado',sit2:'Acidente de trânsito com evasão do local e suspeito armado.',desc:'A equipe foi acionada para atender a um acidente de trânsito na Rua das Flores, onde um dos veículos colidiu e o condutor fugiu em seguida, portando uma arma de fogo. Testemunhas informaram que o suspeito aparentava estar nervoso e ameaçou pessoas próximas antes de fugir em direção ao Centro.',sol:'Luiz Fernando Ribeiro',tel:'+55 51 12345-6789',doc:'123.456.789-00',clas:'Incidente',proto:'00000000000000081',coords:true,cep:'95680-000',uf:'RS'};
 S.o=Object.assign({},DEFAULT_OCC);
 function nowStr(sec){ const d=new Date(); const p=n=>String(n).padStart(2,'0'); return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes())+(sec?':'+p(d.getSeconds()):''); }
 function prioCls(p){ return /^m/i.test(p)?'orange':/^b/i.test(p)?'green-s':'red'; }
@@ -2112,6 +2428,7 @@ function fillOcc(){
   document.querySelectorAll('.os-slide').forEach(b=>b.style.display=nova?'flex':'none');
   document.querySelectorAll('.os-bol').forEach(b=>b.style.display=at?'flex':'none');
   document.querySelectorAll('.of-foot').forEach(f=>f.style.display=(S.occ==='desloc'||at)?'block':'none');
+  fillBol();
 }
 function openOccSheet(){ closeOv(); if(cur!=='s-mapa') go('s-mapa'); renderMap(); $('map-sheet').style.display='flex'; }
 function osPrimary(){ if(!(S.o.coords && S.occ!=='nova')) return; closeOv(); $('map-sheet').style.display='none'; go('s-gmaps'); }
@@ -2125,6 +2442,22 @@ function resetMotivo(){ motivo=0; document.querySelectorAll('#motivo-list .radio
 function pickMotivo(n){ motivo=n; document.querySelectorAll('#motivo-list .mrow:not(.s) .radio').forEach(r=>r.classList.remove('on')); document.querySelector('#motivo-list .mrow[data-m="'+n+'"] .radio').classList.add('on'); $('motivo-sub').style.display=n===2?'block':'none'; $('motivo-outro').style.display=n===3?'block':'none'; if(n!==2) document.querySelectorAll('#motivo-sub .radio').forEach(r=>r.classList.remove('on')); }
 function pickSub(el){ document.querySelectorAll('#motivo-sub .radio').forEach(r=>r.classList.remove('on')); el.querySelector('.radio').classList.add('on'); }
 function finalizarMotivo(){ if(!motivo) return; closeOv(); fillOcc(); openOv('ov-finalizada'); }
+/* boletim: campos da aba Ocorrência (os valores editados ficam em S.o.bol) */
+function bolVal(k){ const o=S.o, b=o.bol||{}; if(k in b) return b[k]; if(k==='uf') return o.uf||'RS'; return ['cep','cidade','rua','bairro','num','compl','ref','via'].includes(k)?(o[k]||''):''; }
+function fillBol(){ document.querySelectorAll('#s-bol [data-b]').forEach(el=>{ const v=bolVal(el.dataset.b); el.classList.toggle('ph',!v); el.classList.toggle('bfill',!v); el.querySelector('.v').textContent=v||el.dataset.ph; }); document.querySelectorAll('#s-bol [data-bc]').forEach(c=>c.classList.toggle('on',!!(S.o.bol&&S.o.bol[c.dataset.bc]))); }
+function bolFill(el){ const k=el.dataset.b; if(bolVal(k)) return; let v=el.dataset.fill; if(v==='@title') v=S.o.title; (S.o.bol=S.o.bol||{})[k]=v; fillBol(); }
+function bolChk(k){ const b=S.o.bol=S.o.bol||{}; b[k]=!b[k]; if(k==='manter'){ if(b[k]) b.sitreal=S.o.title; else if(b.sitreal===S.o.title) delete b.sitreal; } fillBol(); }
+document.querySelectorAll('#s-bol [data-b]').forEach(el=>el.addEventListener('click',()=>bolFill(el)));
+/* boletim: formulários de envolvidos, veículo e quantitativos */
+let selEl=null;
+function fFill(el){ if(!el.classList.contains('ph')) return; el.classList.remove('ph'); el.querySelector('.v').textContent=el.dataset.fill; if(el.dataset.age){ const a=el.parentElement.querySelector('[data-agebox]'); if(a) a.textContent=el.dataset.age; } }
+function openSel(el){ selEl=el; const cur=el.classList.contains('ph')?'':el.querySelector('.v').textContent; $('sel-list').innerHTML=el.dataset.opts.split('|').map(o=>`<div class="selopt${o===cur?' on':''}" onclick="pickSel(this)">${o}</div>`).join(''); openOv('ov-sel'); }
+function pickSel(o){ if(selEl){ selEl.classList.remove('ph'); selEl.querySelector('.v').textContent=o.textContent; } closeOv(); }
+function segEn(g,on){ if(g.dataset.en) g.dataset.en.split(',').forEach(id=>{ const t=$(id); if(t) t.classList.toggle('fdis',!on); }); }
+function segPick(sp){ const g=sp.parentElement; g.querySelectorAll('span').forEach(x=>x.classList.toggle('on',x===sp)); segEn(g,sp.textContent.trim()==='Sim'); }
+function anexar(btn){ const box=btn.parentElement.querySelector('.anxbox'); if(!box) return; const n=(+box.dataset.n||0)+1; box.dataset.n=n; box.textContent=n===1?'1 arquivo anexado':n+' arquivos anexados'; }
+function formReset(id){ const s=$(id); s.querySelectorAll('[data-ph]').forEach(el=>{ const d=el.dataset.def||''; el.classList.toggle('ph',!d); el.querySelector('.v').textContent=d||el.dataset.ph; }); s.querySelectorAll('.seg2').forEach(g=>{ g.querySelectorAll('span').forEach(x=>x.classList.toggle('on',x.textContent.trim()===g.dataset.def)); segEn(g,g.dataset.def==='Sim'); }); s.querySelectorAll('[data-agebox]').forEach(a=>a.textContent='-'); s.querySelectorAll('.anxbox').forEach(b=>{ b.dataset.n=0; b.textContent='Nenhum anexo adicionado'; }); s.querySelectorAll('.ncard').forEach(c=>c.classList.remove('closed')); s.querySelector('.body').scrollTop=0; }
+function openForm(id){ formReset(id); go(id); }
 /* boletim tabs */
 const BOL_TABS=['t-oc','t-env','t-itens']; let bolTab=0;
 function setBolTab(i){ bolTab=i; document.querySelectorAll('.tabs2 span').forEach((x,j)=>x.classList.toggle('on',j===i)); BOL_TABS.forEach((id,j)=>$(id).style.display=j===i?'flex':'none'); $('bol-next').textContent=i===2?'Finalizar Ocorrência':'Próximo'; $('s-bol').querySelector('.body').scrollTop=0; }
@@ -2151,7 +2484,7 @@ function criarOcorrencia(){
   const tipoRaw=v('nova-tipo'); const m=tipoRaw.match(/^(\d+)\s*-\s*(.*)$/); const tipo=m?m[2]:tipoRaw; const cod=m?m[1]:'';
   const rua=g('Logradouro')||'Rua João Pessoa', num=g('Número'), bairro=g('Bairro')||'Centro', cidade=g('Município')||'Montenegro';
   const code=String(Math.floor(100+Math.random()*900));
-  S.o={code:code,tipoCod:cod,title:tipo,prio:v('nova-prio'),addr:rua+(num?', '+num:'')+' - '+bairro,cidade:cidade,rua:rua,bairro:bairro,tipo:tipo,sit:'Em Deslocamento',sit2:'--',desc:g('Descrição da ocorrência')||'N/A',sol:g('Nome do solicitante')||'bruno',tel:g('Número de telefone')||'N/A',doc:g('CPF do solicitante')||'123.213.213-12',clas:g('Classificação da chamada')||'N/A',proto:code.padStart(17,'0'),dt:nowStr(),coords:false};
+  S.o={code:code,tipoCod:cod,title:tipo,prio:v('nova-prio'),addr:rua+(num?', '+num:'')+' - '+bairro,cidade:cidade,rua:rua,bairro:bairro,tipo:tipo,sit:'Em Deslocamento',sit2:'--',desc:g('Descrição da ocorrência')||'N/A',sol:g('Nome do solicitante')||'bruno',tel:g('Número de telefone')||'N/A',doc:g('CPF do solicitante')||'123.213.213-12',clas:g('Classificação da chamada')||'N/A',proto:code.padStart(17,'0'),dt:nowStr(),coords:false,cep:g('Buscar CEP')||(rua==='Rua João Pessoa'?'92510-260':''),uf:g('UF')||'RS',num:num,compl:g('Complemento'),ref:g('Ponto de referência'),via:g('Tipo de via')};
   if(S.journey==='idle'){ S.vehicle=true; S.journey='active'; }
   S.occ='nova';
   cd.st='criada'; cd.origin='agente'; wfFromApp(S.o); if(CDS[cd.state].over||CDS[cd.state].grp==='form'){ cd.state='dash'; cd.prev='dash'; }
@@ -2277,9 +2610,9 @@ let swTimer=null, swSnackT=null;
 const SWW=1440;
 const SW_ZT={ver:'Time:04/11/2026 08:22:10.000-Plate:QSZ0D34',res5:'Time:05/11/2026 14:21:36.000-Plate:QHM2D47',res15:'Time:05/11/2026 14:31:20.000-Plate:RDX9G42',camPub:'Time:09/11/2026 13:41:08.000-Plate:RDX9G42',camPri:'Time:09/11/2026 13:19:00.000-Plate:JCY9J96',camOff:'Time:08/11/2026 21:47:05.000-Plate:QHM2D47'};
 const SW_ROTA={QHM2D47:'res5',RDX9G42:'res15',QSZ0D34:'rotaSel'};
-const SW_TABS=[{b:[129,203,109,37],tip:'Passagens',fn:'tabPass'},{b:[242,203,108,37],tip:'Mapa',fn:'tabMapa'},{b:[354,203,108,37],tip:'Mosaico (fora do protótipo)',fn:'noproto'}];
+const SW_TABS=[{b:[129,203,109,37],tip:'Passagens',fn:'tabPass'},{b:[242,203,108,37],tip:'Mapa',fn:'tabMapa'},{b:[354,203,108,37],tip:'Mosaico',fn:'tabMos'}];
 const SW_SEG=[{b:[161,303,148,37],tip:'Rotas: trajeto de uma placa no período',go:'mapa0'},{b:[313,303,148,37],tip:'Coletas: câmeras do município',go:'colGrp'}];
-const SW_BAR=[{b:[1000,199,109,44],tip:'Filtros',go:'filt'},{b:[1121,199,118,44],tip:'Ordenar (fora do protótipo)',fn:'noproto'},{b:[1251,199,124,44],tip:'Exportar',fn:'exportar'}];
+const SW_BAR=[{b:[1000,199,109,44],tip:'Filtros',fn:'filtOpen'},{b:[1121,199,118,44],tip:'Ordenar (fora do protótipo)',fn:'noproto'},{b:[1251,199,124,44],tip:'Exportar',fn:'exportar'}];
 const SW_CHIPS=[{b:[348,271,20,20],tip:'Remover filtro (no protótipo, limpa todos)',fn:'limparFiltros'},{b:[570,271,20,20],tip:'Remover filtro (no protótipo, limpa todos)',fn:'limparFiltros'},{b:[612,270,76,22],tip:'Limpar tudo',fn:'limparFiltros'}];
 function swListHs(dy,n,copy){ const hs=[...SW_TABS,...SW_BAR]; for(let k=0;k<n;k++) hs.push({b:[1330,292+dy+94*k,32,32],tip:'Verificar passagem',fn:'ver'}); if(copy) [[330,281],[309,563],[311,657],[333,751],[312,845]].forEach(c=>{ if(c[1]+dy<292+dy+94*n) hs.push({b:[c[0],c[1]+dy,24,24],tip:'Copiar placa',fn:'copiar'}); }); hs.push({b:[1090,938+(dy?-42:0),285,36],tip:'Paginação (fora do protótipo)',fn:'noproto'}); return hs; }
 const SW_ROTA_PANEL=(limparY)=>[...SW_TABS,...SW_SEG,{b:[157,385,260,44],tip:'Editar a placa',fn:'editPlaca'},{b:[424,395,24,24],tip:'Limpar a placa',fn:'clearPlaca'},{b:[157,471,308,44],tip:'Período: abre o calendário',fn:'cal'},{b:[157,531,308,44],tip:'Buscar',fn:'rebuscar'}].concat(limparY?[{b:[417,limparY,46,18],tip:'Limpar últimas placas',fn:'clearPlaca'}]:[]);
@@ -2316,9 +2649,67 @@ const SWS={
   camOff:{grp:'col',img:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==',cap:'Câmera offline com a última passagem registrada antes de sair do ar.',hs:()=>SW_CAM_HS('camOff')},
   camOffSem:{grp:'col',img:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==',cap:'Câmera offline sem passagem: aviso de que a câmera está offline ou não registrou passagens recentes.',hs:()=>SW_CAM_HS('')}
 };
-const SW_GRP={pass:'Passagens',ver:'Verificação de passagem',rotas:'Mapa · Rotas',col:'Mapa · Coletas'};
+SWS.mos={grp:'pass',h:1141,img:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==',cap:'Mosaico: as passagens em cartões, com a foto em destaque, a placa, a situação, as características do veículo, a data, a hora e o local. A foto abre a imagem ampliada e o olho abre a verificação de passagem.',hs:()=>[{b:[129,203,109,37],tip:'Passagens',fn:'tabPass'},{b:[242,203,108,37],tip:'Mapa',fn:'tabMapa'},{b:[354,203,108,37],tip:'Mosaico (selecionado)',fn:'nada'},...SW_BAR,{b:[834,1068,541,36],tip:'Paginação (fora do protótipo)',fn:'noproto'}].concat([[125,267],[442,267],[758,267],[1075,267],[125,657],[442,657],[758,657],[1075,657]].flatMap(c=>[{b:[c[0]+1,c[1]+1,299,175],tip:'Abrir a imagem',fn:'zoom:mos'},{b:[c[0]+254,c[1]+188,32,32],tip:'Verificar passagem',fn:'ver'}]))};
+SW_ZT.mos='Time:30/10/2026 13:58:00.000-Plate:QHM2D47';
+/* ---------- Safeway · Auditoria ---------- */
+const swIsAud=st=>/^a[A-Z]/.test(st||sw.state);
+function audInit(){ return {q:'',qa:'',ord:'az',menu:false,det:false,ex:null,toast:'',auto:false}; }
+let aud=audInit(), audT=null, audToastT=null, audExT=null;
+const A_H=1400;
+const A_IMG={az:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==',asc:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==',desc:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='};
+const A_ORD={az:['A a Z','data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='],asc:['Crescente','data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='],desc:['Decrescente','data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==']};
+const A_ORDCAP={az:'Ordem padrão: usuário de A a Z.',asc:'Ordenada por Executado em, do mais antigo ao mais recente.',desc:'Ordenada por Executado em, do mais recente ao mais antigo.'};
+const A_BRUNO={az:2,desc:0,asc:9};
+const A_QTD=[7,14,40,60,80,120,160,200];
+const audNorm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const A_FILTERS=[{b:[457,225,318,44],tip:'Usuário (fora do protótipo)',fn:'noproto'},{b:[788,225,319,44],tip:'Período (fora do protótipo)',fn:'noproto'}];
+const A_ACTS=[{b:[1121,225,118,44],tip:'Ordenar',fn:'aOrd'},{b:[1251,225,124,44],tip:'Exportar',fn:'aEx'}];
+function audEyes(n,bruno){ return Array.from({length:n},(_,i)=>({b:[1330,318+94*i,32,32],tip:i===bruno?'Ver detalhes':'Ver detalhes (no protótipo, o exemplo é o registro de Bruno Müller)',fn:'aDet'})); }
+function audCap(base){ return ()=>aud.ex?(aud.ex.load?'Gerando o relatório: o botão mostra o carregamento e a janela não aceita novas ações até o fim.':'Exportar relatório: escolha a quantidade de registros (7 a 200) e o formato (PDF ou CSV). O botão Exportar só habilita com os dois preenchidos; o relatório respeita os filtros e a ordenação da tela.'):aud.det?'Detalhes da auditoria: tipo de recurso, status, cliente, grupo, ação, executado por, data de execução com segundos e mensagem. Nada é editável; fecha no X ou clicando fora.':aud.menu?'Menu Ordenar: A a Z (por usuário), Crescente e Decrescente (por Executado em). Clicar fora fecha o menu sem mudar a ordem.':aud.toast?'Relatório gerado: a janela fecha, o download começa e a lista permanece como estava.':base(); }
+function audExtra(){ let h=`<input class="ain" style="${pct([130,229,309,36],SWW,A_H)}" value="${esc(aud.q)}" placeholder="Digite para realizar uma pesquisa geral" maxlength="40" autocomplete="off" spellcheck="false" onfocus="audFocus(this)" oninput="audInput(this)" onkeydown="if(event.key==='Enter')audApply()">`;
+  if(aud.menu){ h+=`<div style="position:absolute;inset:0;z-index:4" onclick="swFn('aOrd')"></div><div class="amenu" style="${pct([1023,273,216,134],SWW,A_H)}">`+['az','asc','desc'].map((k,i)=>{ const on=aud.ord===k; return `<div class="r${on?' on':''}" style="${pct([4,4+42*i,206,40],214,132)}" onclick="swFn('aOrdSel:${k}')" title="${A_ORD[k][0]}">${on?`<img src="${SW_DIR+'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='}" style="left:${(8/206*100).toFixed(2)}%" alt="">`:''}<img src="${SW_DIR+A_ORD[k][1]}" style="left:${((on?32:8)/206*100).toFixed(2)}%" alt=""></div>`; }).join('')+'</div>'; }
+  return h; }
+function audStickHTML(){ if(!swIsAud()) return ''; let h='';
+  if(aud.toast) h+=`<div class="atoast"><img src="${SW_DIR+'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='}" alt="">${aud.toast==='CSV'?`<span style="${pct([18,48,330,26],560,92)}">O download do CSV foi iniciado.</span>`:''}${swHs({b:[512,30,32,32],tip:'Fechar o aviso',fn:'aToastX'},560,92)}</div>`;
+  if(aud.det) h+=`<div class="ascrim" onclick="swFn('aDetX')"><div class="adrw" onclick="event.stopPropagation()"><div class="in"><img src="${SW_DIR+'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='}" alt="">${swHs({b:[511,29,28,28],tip:'Fechar',fn:'aDetX'},569,619)}</div></div></div>`;
+  if(aud.ex){ const e=aud.ex, W=498, H=384; let d=`<img class="bg" src="${SW_DIR+'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='}" alt="">`;
+    if(e.qtd) d+=`<span class="v" style="${pct([36,170,380,28],W,H)}">${e.qtd}</span>`;
+    if(e.fmt) d+=`<span class="v" style="${pct([36,256,380,28],W,H)}">${e.fmt}</span>`;
+    if(e.load) d+=`<img class="spr" src="${SW_DIR+'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='}" style="${pct([209,311,270,54],W,H)}" alt="">`;
+    else { const ok=e.qtd&&e.fmt; if(ok) d+=`<img class="spr" src="${SW_DIR+'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='}" style="${pct([369,311,110,54],W,H)}" alt="">`;
+      [{b:[448,22,28,28],tip:'Fechar',fn:'aExX'},{b:[24,162,450,44],tip:'Quantidade de registros',fn:'aExOpen:qtd'},{b:[24,248,450,44],tip:'Formato do arquivo',fn:'aExOpen:fmt'},{b:[256,316,102,44],tip:'Cancelar',fn:'aExX'},{b:[374,316,100,44],tip:ok?'Exportar':'Exportar (escolha a quantidade e o formato)',fn:'aExGo'}].forEach(x=>{ d+=swHs(x,W,H); });
+      if(e.open==='qtd') d+=`<div class="pop sh" style="${pct([24,207,450,330],W,H)}"><img src="${SW_DIR+'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='}" alt="">`+A_QTD.map((n,i)=>swHs({b:[1,6+40*i,448,40],fn:'aExQ:'+n},450,330)).join('')+'</div>';
+      if(e.open==='fmt') d+=`<div class="pop" style="${pct([17,288,464,96],W,H)}"><img src="${SW_DIR+'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='}" alt="">`+['PDF','CSV'].map((f,i)=>swHs({b:[8,11+40*i,448,40],fn:'aExF:'+f},464,96)).join('')+'</div>'; }
+    h+=`<div class="ascrim"><div class="adlg">${d}</div></div>`; }
+  return h; }
+function audFocus(el){ if(!aud.auto&&!el.value&&!aud.qa){ aud.auto=true; el.value='cerca'; audInput(el); try{ el.select(); }catch(e){} } }
+function audInput(el){ aud.q=el.value; clearTimeout(audT); audT=setTimeout(audApply,500); }
+function audTarget(){ return !aud.qa?'aList':(audNorm('cerca eletrônica').includes(audNorm(aud.qa))?'aFilt':'aEmpty'); }
+function audReload(ms){ if(sw.state==='aLoad'){ aud.menu=false; aud.det=false; aud.ex=null; clearTimeout(swTimer); renderSW(); } else swGo('aLoad',{auto:true}); swAuto(audTarget(),ms||900); }
+function audApply(){ clearTimeout(audT); if(!swIsAud()) return; const q=aud.q.trim(); if(q===aud.qa) return; if(q&&q.length<3) return; aud.qa=q; audReload(); }
+function audSync(){ if(!swIsAud()) return; if(sw.state==='aList'&&aud.qa){ aud.q=''; aud.qa=''; } else if(sw.state==='aFilt'&&audTarget()!=='aFilt'){ aud.q='cerca'; aud.qa='cerca'; } if(sw.state==='aLoad'||sw.state==='aEmpty'){ aud.menu=false; aud.det=false; aud.ex=null; } }
+function audFn(k,arg){
+  if(k==='aOrd'){ if(sw.state==='aList'||sw.state==='aFilt'){ aud.menu=!aud.menu; renderSW(); } return true; }
+  if(k==='aOrdSel'){ aud.menu=false; if(aud.ord===arg||!A_ORD[arg]){ renderSW(); return true; } aud.ord=arg; audReload(700); return true; }
+  if(k==='aDet'){ aud.menu=false; aud.det=true; renderSW(); return true; }
+  if(k==='aDetX'){ aud.det=false; renderSW(); return true; }
+  if(k==='aEx'){ if(sw.state==='aList'||sw.state==='aFilt'){ aud.menu=false; aud.toast=''; aud.ex={open:'',qtd:'',fmt:'',load:false}; renderSW(); } return true; }
+  if(k==='aExX'){ aud.ex=null; renderSW(); return true; }
+  if(k==='aExOpen'){ if(aud.ex){ aud.ex.open=aud.ex.open===arg?'':arg; renderSW(); } return true; }
+  if(k==='aExQ'){ if(aud.ex){ aud.ex.qtd=arg; aud.ex.open=''; renderSW(); } return true; }
+  if(k==='aExF'){ if(aud.ex){ aud.ex.fmt=arg; aud.ex.open=''; renderSW(); } return true; }
+  if(k==='aExGo'){ const e=aud.ex; if(!e) return true; if(!e.qtd||!e.fmt){ e.open=''; swToast('Escolha a quantidade e o formato para habilitar o botão Exportar.'); return true; } e.load=true; e.open=''; renderSW(); clearTimeout(audExT); audExT=setTimeout(()=>{ if(!aud.ex||!aud.ex.load) return; const f=aud.ex.fmt; aud.ex=null; aud.toast=f; renderSW(); clearTimeout(audToastT); audToastT=setTimeout(()=>{ if(aud.toast){ aud.toast=''; if(swIsAud()) renderSW(); } },5000); },1600); return true; }
+  if(k==='aToastX'){ aud.toast=''; renderSW(); return true; }
+  if(k==='aClear'){ aud.q=''; aud.qa=''; aud.ord='az'; audReload(700); return true; }
+  if(k==='modAud'){ swGo('aList'); return true; }
+  return false; }
+SWS.aList={grp:'aud',nav:1,h:A_H,img:()=>A_IMG[aud.ord],cap:audCap(()=>'Auditoria: registros das ações feitas no sistema, com usuário, ação, tipo de recurso, data, cliente e status. '+A_ORDCAP[aud.ord]+' Digite "cerca" na pesquisa para filtrar; o olho abre os detalhes.'),hs:()=>[...A_FILTERS,...A_ACTS,...audEyes(10,A_BRUNO[aud.ord]),{b:[878,1245,497,38],tip:'Paginação (fora do protótipo)',fn:'noproto'}],extra:audExtra};
+SWS.aLoad={grp:'aud',nav:1,h:A_H,img:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==',cap:'Carregando: a lista mostra o skeleton, Ordenar e Exportar ficam desabilitados e os filtros continuam editáveis.',hs:()=>[...A_FILTERS],extra:audExtra};
+SWS.aFilt={grp:'aud',nav:1,h:A_H,img:()=>aud.ord==='desc'?'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==':'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==',cap:audCap(()=>'Resultado filtrado: a lista mostra só os registros encontrados, e o contador e a paginação refletem o filtro. Apague a pesquisa para voltar à lista completa.'),hs:()=>[...A_FILTERS,...A_ACTS,...audEyes(2,-1),{b:[1040,493,335,38],tip:'Paginação (fora do protótipo)',fn:'noproto'}],extra:audExtra};
+SWS.aEmpty={grp:'aud',nav:1,h:A_H,img:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==',cap:'Sem resultado: nenhum registro com esses filtros. Ordenar e Exportar ficam desabilitados; "Limpar filtros" volta à lista completa, na ordem padrão. No protótipo, só a pesquisa "cerca" retorna registros.',hs:()=>[...A_FILTERS,{b:[706,514,88,23],tip:'Limpar filtros',fn:'aClear'}],extra:audExtra};
+const SW_GRP={aud:'Auditoria',pass:'Passagens',ver:'Verificação de passagem',rotas:'Mapa · Rotas',col:'Mapa · Coletas'};
 /* ---------- Safeway · módulo Monitoramento (Alertas + Gerenciamento) — perfil público ---------- */
-let mon={read:false,f:{leit:'todos',tipo:false,multi:false},verFrom:'mAl',filtFrom:'mAl',descFrom:'mCr0'};
+let mon={read:false,f:{leit:'todos',tipo:false,multi:false},verFrom:'mAl',filtFrom:'mAl',descFrom:'mCr0',nOff:[],nRow:2,nToast:''};
 const SW_CHK='<svg viewBox="0 0 24 24" fill="none" stroke="#3d3d3c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
 SW_ZT.mon='Time:13/10/2026 16:08:10.000-Plate:RXT4E21';
 Object.assign(SW_GRP,{mal:'Monitoramento · Alertas',mge:'Monitoramento · Gerenciamento',mcr:'Monitoramento · Criar alerta',med:'Monitoramento · Editar e excluir'});
@@ -2326,7 +2717,7 @@ const M_AL_TOP=(al)=>[{b:[129,203,77,37],tip:'Alertas',fn:'nada'},{b:[209,203,12
 function mAlRows(dy,n){ const hs=[]; for(let k=0;k<n;k++){ const y=298+dy+106*k; hs.push({b:[1330,y,32,32],tip:'Verificar passagem'+(dy===0&&k<2&&!(k===0&&mon.read)||dy&&sw.state==='mAlNl'?' (marca o alerta como lido)':''),fn:'mVer:'+k},{b:[1276,y+4,36,24],tip:'Comentários (fora do protótipo)',fn:'noproto'},{b:[315,y-10,24,24],tip:'Copiar placa',fn:'copiar'}); } return hs; }
 const M_CHIPX=(xs,rm)=>xs.map((x,i)=>({b:[x,279,20,20],tip:rm===i?'Remover só este filtro':rm===undefined?'Remover o filtro':'Remover filtro (no protótipo, use o X do Período)',fn:rm===i?'mRm':rm===undefined?'mLimpar':'nada'})).concat([{b:[1266,277,100,26],tip:'Limpar tudo',fn:'mLimpar'}]);
 const M_GE_TOP=[{b:[129,187,77,37],tip:'Alertas',go:'mAl'},{b:[209,187,127,37],tip:'Gerenciamento',fn:'nada'},{b:[1074,183,109,44],tip:'Filtros',go:'mGeFilt'},{b:[1195,183,44,44],tip:'Ocultar informações dos cards (fora do protótipo)',fn:'noproto'},{b:[1251,183,124,44],tip:'Criar alerta',fn:'mCriar'}];
-function mGeRows(ys,reat){ const hs=[]; ys.forEach((y,i)=>{ hs.push({b:[1330,y-16,32,32],tip:i===1?'Mais ações':'Mais ações (no protótipo, o menu abre no 2º alerta)',fn:'mMenu'}); if(!(reat&&i===ys.length-1)) hs.push({b:[1185,y-12,130,24],tip:'Notificações do alerta (fora do protótipo)',fn:'noproto'}); }); if(reat) hs.push({b:[1252,ys[ys.length-1]-24,64,26],tip:'Reativar alerta expirado (fora do protótipo)',fn:'noproto'}); return hs; }
+function mGeRows(ys,reat,nt){ const hs=[]; ys.forEach((y,i)=>{ hs.push({b:[1330,y-16,32,32],tip:i===1?'Mais ações':'Mais ações (no protótipo, o menu abre no 2º alerta)',fn:'mMenu'}); if(!(reat&&i===ys.length-1)) hs.push(nt?{b:[1185,y-12,130,24],tip:mon.nOff.includes(i)?'Clique para ativar notificações do alerta para mim':'Clique para desativar notificações do alerta para mim',fn:'mNt:'+i}:{b:[1185,y-12,130,24],tip:'Notificações do alerta (nesta tela, fora do protótipo)',fn:'noproto'}); }); if(reat) hs.push({b:[1252,ys[ys.length-1]-24,64,26],tip:'Reativar alerta expirado (fora do protótipo)',fn:'noproto'}); return hs; }
 const M_GE_YS=[298,398,492,592,692,786];
 const M_GE_LIST=()=>[...M_GE_TOP,...mGeRows(M_GE_YS,true),{b:[1090,852,285,36],tip:'Paginação (fora do protótipo)',fn:'noproto'}];
 const M_TOASTX=(y)=>({b:[1370,y,28,28],tip:'Fechar o aviso',go:'mGe'});
@@ -2341,7 +2732,9 @@ Object.assign(SWS,{
   mAlMulti:{grp:'mal',nav:1,img:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==',cap:'Vários filtros ao mesmo tempo: placa, cidade, período e tipo de lista, cada um em um chip. O X de um chip remove só aquele filtro — experimente o do Período.',hs:()=>[...M_AL_TOP(),...mAlRows(68,3),...M_CHIPX([220,391,648,827],2)]},
   mAlRm:{grp:'mal',nav:1,img:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==',cap:'Remover um filtro: ao clicar no X do chip Período, só ele sai e a listagem atualiza na hora, sem clicar em Filtrar. "Limpar tudo" remove todos de uma vez.',hs:()=>[...M_AL_TOP(),...mAlRows(68,3),...M_CHIPX([220,391,570])]},
   mAlEmpty:{grp:'mal',nav:1,img:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==',cap:'Estado vazio: nenhum alerta atende aos filtros. Os chips continuam visíveis para ajustar a busca.',hs:()=>[...M_AL_TOP(),...M_CHIPX([226,405])]},
-  mGe:{grp:'mge',nav:1,img:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==',cap:'Gerenciamento: alertas cadastrados (monitoramento de placa e velocidade), com validade, canal, solicitante e observações em uma linha. "Mais ações" abre Editar e Excluir; "Criar alerta" abre o cadastro.',hs:M_GE_LIST},
+  mGe:{grp:'mge',nav:1,img:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==',cap:()=>mon.nToast==='off'?'Notificações desativadas: o usuário deixa de receber as notificações deste alerta, que continua na listagem com a chave desligada.':mon.nToast==='on'?'Notificações ativadas: o usuário volta a receber as notificações deste alerta.':'Gerenciamento: alertas cadastrados (monitoramento de placa e velocidade), com validade, canal, solicitante e observações em uma linha. A chave "Notificações" liga ou desliga as notificações do alerta para o usuário; "Mais ações" abre Editar e Excluir; "Criar alerta" abre o cadastro.',hs:()=>[...M_GE_TOP,...mGeRows(M_GE_YS,true,true),{b:[1090,852,285,36],tip:'Paginação (fora do protótipo)',fn:'noproto'}].concat(mon.nToast?[{b:[1370,mon.nToast==='off'?68:56,28,28],tip:'Fechar o aviso',fn:'mNtToastX'}]:[]),extra:()=>mon.nOff.map(i=>`<img class="swspr" src="${SW_DIR+'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='}" style="${pct([1178,M_GE_YS[i]-18,144,36],SWW,1024)}" alt="">`).join('')+(mon.nToast?`<img class="swspr top" src="${SW_DIR+(mon.nToast==='off'?'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==':'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==')}" style="${pct([846,14,594,136],SWW,1024)}" alt="">`:'')},
+  mNtOffAsk:{grp:'mge',img:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==',cap:'Desativar notificações do alerta: ao confirmar, o usuário deixa de receber as notificações desse alerta no app, no desktop e no WhatsApp. Os demais usuários continuam sendo notificados.',hs:()=>[{b:[921,406,24,24],tip:'Fechar sem desativar',go:'mGe'},{b:[717,590,81,44],tip:'Voltar sem desativar',go:'mGe'},{b:[814,590,131,44],tip:'Sim, desativar',fn:'mNtApply'}]},
+  mNtOnAsk:{grp:'mge',img:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==',cap:'Ativar notificações do alerta: ao confirmar, o usuário volta automaticamente à lista "Usuários que receberão o alerta" e volta a receber as notificações no app, no desktop e no WhatsApp.',hs:()=>[{b:[921,406,24,24],tip:'Fechar sem ativar',go:'mGe'},{b:[742,590,81,44],tip:'Voltar sem ativar',go:'mGe'},{b:[839,590,106,44],tip:'Sim, ativar',fn:'mNtApply'}]},
   mGeMenu:{grp:'med',img:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==',cap:'Mais ações de um alerta de monitoramento de placa: Editar e Excluir.',hs:()=>[{b:[1188,411,170,38],tip:'Editar',go:'mEd'},{b:[1188,451,170,38],tip:'Excluir',go:'mEx'}],under:'mGe'},
   mGeFilt:{grp:'mge',img:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==',cap:'Filtros do Gerenciamento: placa e Tipo de lista, com as opções Watchlist, Blocklist, Velocidade e Roubo/Furto.',hs:()=>[{b:[1132,258,28,28],tip:'Fechar',go:'mGe'},{b:[853,530,214,39],tip:'Velocidade',go:'mGeFiltVel'},{b:[853,449,214,39],tip:'Watchlist (no protótipo, use Velocidade)',fn:'noproto'},{b:[853,490,214,39],tip:'Blocklist (no protótipo, use Velocidade)',fn:'noproto'},{b:[853,571,214,39],tip:'Roubo/Furto (no protótipo, use Velocidade)',fn:'noproto'},{b:[1072,462,86,44],tip:'Filtrar',go:'mGe'}],under:'mGe'},
   mGeFiltVel:{grp:'mge',img:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==',cap:'Velocidade selecionada: o botão do tipo de lista mostra a seleção. Clique em Filtrar para aplicar.',hs:()=>[{b:[1132,258,28,28],tip:'Fechar',go:'mGe'},{b:[853,530,214,39],tip:'Velocidade (desmarcar)',go:'mGeFilt'},{b:[1072,462,86,44],tip:'Filtrar',go:'mGeVel'}],under:'mGe'},
@@ -2385,6 +2778,9 @@ function swMonFn(k,arg){
   if(k==='mfFiltrar'){ const f=mon.f; if(f.multi) swGo('mAlMulti'); else if(f.tipo) swGo('mAlVel'); else if(f.leit==='nao') swGo('mAlNl'); else if(f.leit==='lido') swToast('No protótipo, o resultado disponível para Leitura do alerta é o de "Não lido".','info',3600); else swGo('mAl'); return true; }
   if(k==='mLimpar'){ mon.f={leit:'todos',tipo:false,multi:false}; swGo('mAl'); return true; }
   if(k==='mRm'){ swGo('mAlRm'); return true; }
+  if(k==='mNt'){ mon.nRow=+arg; swGo(mon.nOff.includes(mon.nRow)?'mNtOnAsk':'mNtOffAsk'); return true; }
+  if(k==='mNtApply'){ const i=mon.nRow, off=!mon.nOff.includes(i); mon.nOff=off?mon.nOff.concat(i):mon.nOff.filter(x=>x!==i); swGo('mGe'); mon.nToast=off?'off':'on'; clearTimeout(mon.nT); mon.nT=setTimeout(()=>{ if(mon.nToast){ mon.nToast=''; if(sw.state==='mGe') renderSW(); } },6500); renderSW(); return true; }
+  if(k==='mNtToastX'){ mon.nToast=''; renderSW(); return true; }
   if(k==='mMenu'){ swGo('mGeMenu'); return true; }
   if(k==='mCriar'||k==='mTipoPlaca'){ swGo('mCr0'); return true; }
   if(k==='mTipoVel'){ swGo('mCv0'); return true; }
@@ -2435,7 +2831,7 @@ function ntfFn(k,arg){
   if(k==='ntfAccess'){ const x=ntf.items.find(i=>i.id===+arg); if(x) x.read=true; ntf.open=false; ntf.menu=null; document.querySelectorAll('.swpop[data-id="'+arg+'"]').forEach(p=>p.remove()); mon.verFrom=(swIsMon()&&SWS[sw.state].nav)?sw.state:'mAl'; if(sw.state==='mVer') renderSW(); else swGo('mVer'); return true; }
   return false; }
 
-function swHs(x,W,H){ const tip=x.tip?`<span class="tip">${x.tip}</span>`:''; const act=x.fn?`swFn('${x.fn}')`:`swGo('${x.go}')`; return `<div class="hs${x.leave?' nohl':''}" style="${pct(x.b,W,H)}" onclick="${act}"${x.hov?` onmouseenter="swHover('${x.hov}')"`:''}${x.leave?` onmouseleave="swHover('${x.leave}')"`:''}>${tip}</div>`; }
+function swHs(x,W,H){ const tip=x.tip?`<span class="tip">${x.tip}</span>`:''; const act=x.fn?`swFn('${x.fn}')`:`swGo('${x.go}')`; return `<div class="hs${x.leave?' nohl':''}${x.sb?' swsb':''}" style="${pct(x.b,W,H)}" onclick="${act}"${x.hov?` onmouseenter="swHover('${x.hov}')"`:''}${x.leave?` onmouseleave="swHover('${x.leave}')"`:''}>${tip}</div>`; }
 function swFiltHTML(){ const W=674,H=1292; let h=`<div style="position:absolute;z-index:3;${pct([0,0,766,1024],SWW,1024)}" onclick="swFn('filtClose')"></div><div class="swdr" style="left:${(766/SWW*100).toFixed(2)}%;width:${(674/SWW*100).toFixed(2)}%"><div class="swdr-in" style="aspect-ratio:${W}/${H}"><img src="${SW_DIR+'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='}" alt="">`;
   if(sw.fper) h+=`<span class="swtxt" style="${pct([388,112,245,32],W,H)}">30/10 08:02 a 30/10/2026 14:02</span>`;
   if(sw.fcid) h+=`<span class="swtxt" style="${pct([46,990,240,32],W,H)}">Novo Hamburgo</span>`;
@@ -2449,37 +2845,38 @@ function swTone(inp){ const z=inp.closest('.swzoom'); const v=z.querySelectorAll
 function swZoomHTML(){ if(!sw.zoom) return ''; if(sw.zoom==='mon') return `<div class="swscrim" onclick="swFn('zoomClose')"><div class="swzoom" onclick="event.stopPropagation()"><div class="zph"><img src="${SW_DIR+'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='}" alt=""></div><div class="zx" onclick="swFn('zoomClose')" title="Fechar">${XSVG}</div><div class="ztone" title="Ajuste de tom: brilho e contraste"><div class="zsl"><input type="range" min="50" max="150" value="100" oninput="swTone(this)" title="Brilho"><input type="range" min="50" max="150" value="100" oninput="swTone(this)" title="Contraste"></div></div></div></div>`; const wm=Array(24).fill('<span>MARIA SOUZA<br>Bridgefy Safe Way DGT<br>09/11/26 13:19</span>').join('');
   return `<div class="swscrim" onclick="swFn('zoomClose')"><div class="swzoom" onclick="event.stopPropagation()"><div class="zph"><img src="${SW_DIR+'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='}" alt="" style="margin-top:2.78cqw"><div class="zwm">${wm}</div><div class="zband">${SW_ZT[sw.zoom]||SW_ZT.res5}</div><div class="zrect"></div></div><div class="zx" onclick="swFn('zoomClose')" title="Fechar">${XSVG}</div><div class="ztone" title="Ajuste de tom: brilho e contraste"><div class="zsl"><input type="range" min="50" max="150" value="100" oninput="swTone(this)" title="Brilho"><input type="range" min="50" max="150" value="100" oninput="swTone(this)" title="Contraste"></div><svg viewBox="0 0 24 24" fill="none" stroke="#fafafa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 7a5 5 0 0 1 0 10z" fill="#fafafa"/></svg></div></div></div>`; }
 function swHTML(){ const sc=SWS[sw.state]; const H=sc.h||1024; const img=typeof sc.img==='function'?sc.img():sc.img;
-  let h=`<div class="page" style="aspect-ratio:${SWW}/${H}"><img class="base" src="${SW_DIR+img}" alt=""><div class="swstick">${sw.snack?`<div class="snack ${sw.snackCls||''}">${sw.snack}<b onclick="swSnackOff()">Fechar</b></div>`:''}${swZoomHTML()}${ntfHTML()}</div>`;
+  let h=`<div class="page" style="aspect-ratio:${SWW}/${H}"><img class="base" src="${SW_DIR+img}" alt=""><div class="swstick">${audStickHTML()}${sw.snack?`<div class="snack ${sw.snackCls||''}">${sw.snack}<b onclick="swSnackOff()">Fechar</b></div>`:''}${swZoomHTML()}${ntfHTML()}</div>`;
   if(sc.dim) h+=`<div style="position:absolute;z-index:2;${pct([0,0,sc.dim,H],SWW,H)}" onclick="swFn('verClose')"></div>`;
   if(sc.under) h+=`<div style="position:absolute;inset:0;z-index:2" onclick="swGo('${sc.under}')"></div>`;
-  const nav=swIsMon()?sc.nav:(['pass','rotas','col'].includes(sc.grp)&&sw.state!=='filt');
+  const nav=(swIsMon()||swIsAud())?sc.nav:(['pass','rotas','col'].includes(sc.grp)&&sw.state!=='filt');
   if(nav){ const un=ntfUnread(); h+=swHs({b:[1279,17,30,30],tip:'Notificações',fn:'ntfOpen'},SWW,H); if(un) h+=`<span class="swbell" style="${pct([1296,12,18,18],SWW,H)}">${un>9?'9+':un}</span>`; }
-  if(nav) h+=swHs(swIsMon()?{b:[9,121,42,30],tip:'Consulta',fn:'modConsulta'}:{b:[9,157,42,30],tip:'Monitoramento',fn:'modMon'},SWW,H);
+  if(nav){ const m=swIsAud()?'aud':swIsMon()?'mon':'cons'; if(m!=='cons') h+=swHs({b:[9,156,42,32],tip:'Consulta',fn:'modConsulta',sb:1},SWW,H); if(m!=='mon') h+=swHs({b:[9,192,42,32],tip:'Monitoramento',fn:'modMon',sb:1},SWW,H); if(m!=='aud') h+=swHs({b:[9,228,42,32],tip:'Administração · Auditoria',fn:'modAud',sb:1},SWW,H); }
   sc.hs().forEach(x=>{ h+=swHs(x,SWW,H); });
   if(sc.extra) h+=sc.extra();
   return h+'</div>'; }
-function swKey(){ const s=sw.state; if(s==='mAl') return mon.read?'mAlLido':'mAl'; if(swIsMon(s)) return s; if(sw.zoom) return 'zoom'; if(s==='list') return sw.perfil==='pri'?'listPri':'list'; if(s==='ver') return sw.perfil==='pri'?'verPri':'ver'; return s; }
+function swKey(){ const s=sw.state; if(swIsAud(s)) return s; if(s==='mAl') return mon.read?'mAlLido':'mAl'; if(swIsMon(s)) return s; if(sw.zoom) return 'zoom'; if(s==='list') return sw.perfil==='pri'?'listPri':'list'; if(s==='ver') return sw.perfil==='pri'?'verPri':'ver'; return s; }
 function markSwLinks(){ const k=swKey(); document.querySelectorAll('.side a[data-sw]').forEach(a=>a.classList.toggle('on',view==='sw'&&a.dataset.sw===k)); }
-function renderSW(){ const sc=SWS[sw.state]; const cap=ntf.open?NTF_CAP:(typeof sc.cap==='function'?sc.cap():sc.cap);
-  document.querySelectorAll('.swmock').forEach(el=>{ const same=el.dataset.st===sw.state; const top=el.scrollTop; const dr=el.querySelector('.swdr'); const dtop=dr?dr.scrollTop:0; el.innerHTML=swHTML(); el.dataset.st=sw.state; el.classList.toggle('hints',sw.hints); el.classList.toggle('scroll',(sc.h||1024)>1024); if(same){ el.scrollTop=top; const d2=el.querySelector('.swdr'); if(d2) d2.scrollTop=dtop; } else el.scrollTop=0; el.scrollLeft=0; });
+function renderSW(){ audSync(); const sc=SWS[sw.state]; const cap=ntf.open?NTF_CAP:(typeof sc.cap==='function'?sc.cap():sc.cap);
+  document.querySelectorAll('.swmock').forEach(el=>{ const ae=document.activeElement; const foc=!!(ae&&ae.classList&&ae.classList.contains('ain')&&el.contains(ae)); const p0=foc?ae.selectionStart:0, p1=foc?ae.selectionEnd:0; const same=el.dataset.st===sw.state; const top=el.scrollTop; const dr=el.querySelector('.swdr'); const dtop=dr?dr.scrollTop:0; el.innerHTML=swHTML(); el.dataset.st=sw.state; el.classList.toggle('hints',sw.hints); el.classList.toggle('scroll',(sc.h||1024)>1024); if(same){ el.scrollTop=top; const d2=el.querySelector('.swdr'); if(d2) d2.scrollTop=dtop; } else el.scrollTop=0; el.scrollLeft=0; if(foc){ const i=el.querySelector('.ain'); if(i){ i.focus({preventScroll:true}); try{ i.setSelectionRange(p0,p1); }catch(e){} } } });
   document.querySelectorAll('.sw-status').forEach(e=>e.textContent=sw.perfil==='pri'?'Perfil privado':'Perfil público');
   document.querySelectorAll('.sw-pf').forEach(e=>e.textContent=sw.perfil==='pri'?'privado':'público');
   document.querySelectorAll('.sw-cap').forEach(e=>e.textContent=cap||'');
-  document.querySelectorAll('.sw-mod').forEach(e=>e.textContent=swIsMon()?'Monitoramento':'Consulta');
-  document.querySelectorAll('.sw-url').forEach(e=>e.textContent=swIsMon()?'safeway.bridgefy.com/monitoramento':'safeway.bridgefy.com/consulta'+((sc.grp==='rotas'||sc.grp==='col'||sw.state==='rotaSel')?'/mapa':''));
+  document.querySelectorAll('.sw-mod').forEach(e=>e.textContent=swIsAud()?'Auditoria':swIsMon()?'Monitoramento':'Consulta');
+  document.querySelectorAll('.sw-url').forEach(e=>e.textContent=swIsAud()?'safeway.bridgefy.com/auditoria':swIsMon()?'safeway.bridgefy.com/monitoramento':'safeway.bridgefy.com/consulta'+((sc.grp==='rotas'||sc.grp==='col'||sw.state==='rotaSel')?'/mapa':''));
   if($('lb').classList.contains('on')&&$('lb-frame').querySelector('.swmock')&&$('lb-cap')) $('lb-cap').textContent='Safeway · '+SW_GRP[sc.grp]+' — '+(cap||'');
   markSwLinks(); markMods(); }
 function swSnackOff(){ sw.snack=''; clearTimeout(swSnackT); document.querySelectorAll('.swmock .snack').forEach(n=>n.remove()); }
 function swToast(msg,cls,ms){ sw.snack=msg; sw.snackCls=cls||'info'; clearTimeout(swSnackT); swSnackT=setTimeout(swSnackOff,ms||3400); renderSW(); }
-function swGo(st,opt){ if(!SWS[st]) return; clearTimeout(swTimer); sw.zoom=''; ntf.open=false; ntf.menu=null; if(st!==sw.state){ if(!(opt&&opt.auto)){ sw.hist.push(sw.state); if(sw.hist.length>40) sw.hist.shift(); } sw.state=st; } renderSW(); }
+function swGo(st,opt){ if(!SWS[st]) return; clearTimeout(swTimer); sw.zoom=''; ntf.open=false; ntf.menu=null; mon.nToast=''; aud.menu=false; aud.det=false; aud.ex=null; if(!swIsAud(st)) aud.toast=''; if(st!==sw.state){ if(!(opt&&opt.auto)){ sw.hist.push(sw.state); if(sw.hist.length>40) sw.hist.shift(); } sw.state=st; } renderSW(); }
 function swAuto(st,ms){ clearTimeout(swTimer); swTimer=setTimeout(()=>{ swGo(st,{auto:true}); },ms); }
 function swHover(st){ if(sw.state!==st&&(sw.state==='colGrp'||sw.state==='colHover')){ sw.state=st; renderSW(); } }
-function swBack(){ clearTimeout(swTimer); if(sw.zoom){ sw.zoom=''; renderSW(); return; } let p=sw.hist.pop(); while(p&&(p===sw.state||p==='load'||p==='camPubLoad')) p=sw.hist.pop(); sw.state=(p&&SWS[p])?p:'list'; renderSW(); }
+function swBack(){ if(swIsAud()&&(aud.ex||aud.det||aud.menu)){ aud.ex=null; aud.det=false; aud.menu=false; renderSW(); return; } clearTimeout(swTimer); if(sw.zoom){ sw.zoom=''; renderSW(); return; } let p=sw.hist.pop(); while(p&&(p===sw.state||p==='load'||p==='camPubLoad'||p==='aLoad')) p=sw.hist.pop(); sw.state=(p&&SWS[p])?p:'list'; renderSW(); }
 function swRota(pl){ sw.placa=pl; const st=SW_ROTA[pl]; if(st){ sw.searched=true; swGo(st); } else swGo(sw.searched?'semp2':'semp'); }
 function swFn(fn){ const i=fn.indexOf(':'); const k=i<0?fn:fn.slice(0,i), arg=i<0?'':fn.slice(i+1);
   if(k==='nada') return;
   if(ntfFn(k,arg)) return;
   if(swMonFn(k,arg)) return;
+  if(audFn(k,arg)) return;
   if(k==='modMon'){ swGo('mAl'); return; }
   if(k==='modConsulta'){ swGo(sw.filt?'filtOn':'list'); return; }
   if(k==='noproto'){ swToast('Fora do escopo deste protótipo.'); return; }
@@ -2491,7 +2888,9 @@ function swFn(fn){ const i=fn.indexOf(':'); const k=i<0?fn:fn.slice(0,i), arg=i<
   if(k==='verClose'){ swGo(SWS[sw.verFrom]&&SWS[sw.verFrom].grp==='pass'?sw.verFrom:'list'); return; }
   if(k==='abrirMapa'){ sw.placa='QSZ0D34'; sw.searched=true; swGo('rotaSel'); return; }
   if(k==='limparFiltros'){ sw.filt=false; sw.fper=false; sw.fcid=false; swGo('list'); return; }
-  if(k==='filtClose'){ swGo(sw.filt?'filtOn':'list'); return; }
+  if(k==='filtOpen'){ sw.filtFrom=sw.state; swGo('filt'); return; }
+  if(k==='tabMos'){ swGo('mos'); return; }
+  if(k==='filtClose'){ swGo(sw.filt?'filtOn':(sw.filtFrom==='mos'?'mos':'list')); return; }
   if(k==='fper'){ sw.fper=true; renderSW(); return; }
   if(k==='fcid'){ sw.fcid=true; renderSW(); return; }
   if(k==='flimpar'){ sw.fper=false; sw.fcid=false; sw.filt=false; renderSW(); return; }
@@ -2516,6 +2915,7 @@ function swFn(fn){ const i=fn.indexOf(':'); const k=i<0?fn:fn.slice(0,i), arg=i<
   if(k==='camClose'){ swGo(SWS[sw.camFrom]?sw.camFrom:'colDes'); return; }
 }
 function swOpen(k){ setView('sw'); clearTimeout(swTimer); let st=k;
+  if(swIsAud(k)){ clearTimeout(audT); aud=audInit(); swGo(st); return; }
   if(swIsMon(k)){ sw.zoom=''; if(k==='mAl') mon.read=false; else if(k==='mAlLido'){ mon.read=true; st='mAl'; } else if(k==='mVer') mon.verFrom='mAl'; else if(k==='mAlFilt'){ mon.filtFrom='mAl'; mon.f={leit:'nao',tipo:false,multi:false}; } else if(k==='mCrDesc') mon.descFrom='mCr0'; swGo(st); return; }
   if(k==='list'){ sw.perfil='pub'; sw.filt=false; sw.fper=false; sw.fcid=false; }
   else if(k==='listPri'){ sw.perfil='pri'; sw.filt=false; sw.fper=false; sw.fcid=false; st='list'; }
@@ -2530,33 +2930,36 @@ function swOpen(k){ setView('sw'); clearTimeout(swTimer); let st=k;
   else if(k==='cal'){ sw.calFrom='mapa0'; }
   else if(/^cam/.test(k)){ sw.camFrom='colDes'; }
   swGo(st); if(k==='zoom'){ sw.zoom='res5'; renderSW(); } }
-function swReset(){ clearTimeout(swTimer); clearTimeout(swSnackT); ntf=ntfInit(); ntfClearPops(); mon={read:false,f:{leit:'todos',tipo:false,multi:false},verFrom:'mAl',filtFrom:'mAl',descFrom:'mCr0'}; sw={state:'list',perfil:'pub',hints:sw.hints,snack:'',snackCls:'',hist:[],filt:false,fper:false,fcid:false,placa:'',per:'',searched:false,zoom:'',verFrom:'list',calFrom:'mapa0',camFrom:'colDes'}; renderSW(); }
+function swReset(){ clearTimeout(swTimer); clearTimeout(swSnackT); clearTimeout(audT); aud=audInit(); ntf=ntfInit(); ntfClearPops(); mon={read:false,f:{leit:'todos',tipo:false,multi:false},verFrom:'mAl',filtFrom:'mAl',descFrom:'mCr0',nOff:[],nRow:2,nToast:''}; sw={state:'list',perfil:'pub',hints:sw.hints,snack:'',snackCls:'',hist:[],filt:false,fper:false,fcid:false,placa:'',per:'',searched:false,zoom:'',verFrom:'list',calFrom:'mapa0',camFrom:'colDes'}; renderSW(); }
 function swHints(){ sw.hints=!sw.hints; renderSW(); }
 function openLbSW(){ $('lb-frame').innerHTML='<div class="scr swmock" style="position:absolute;inset:0"></div>'; $('lb').classList.add('on'); renderSW(); }
 document.querySelectorAll('.side a[data-sw]').forEach(a=>a.addEventListener('click',()=>{ swOpen(a.dataset.sw); if(window.innerWidth<980) toggleSide(false); }));
 renderSW();
 
 /* ================= Dock de módulos e tela cheia ================= */
-const MOD_IC={home:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',app:'<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',web:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',ela:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',cons:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',mon:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',telas:'<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>',ctl:'<line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>',sair:'<path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/>'};
+const MOD_IC={home:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',app:'<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',web:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',ela:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',cons:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',mon:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',aud:'<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>',telas:'<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>',ctl:'<line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>',sair:'<path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/>'};
 const modSvg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${MOD_IC[k]}</svg>`;
 /* BUILD: 'all' = tudo; 'go' = Bridgefy Go sem o Safeway; 'sw' = só o Safeway (trocado pelo script de build) */
 const BUILD='go';
-const modOk=m=>BUILD==='all'||((m.k==='cons'||m.k==='mon')===(BUILD==='sw'));
+const modOk=m=>BUILD==='all'||((m.k==='cons'||m.k==='mon'||m.k==='aud')===(BUILD==='sw'));
 const MODS=[
  {k:'app',n:'App do Agente',s:'Agente',t:'App',c:'#44bfe6',ph:1,d:'Jornada do agente em campo: vínculo de viatura, ocorrências recebidas, deslocamento, atendimento e pânico.'},
  {k:'web',n:'Gestão de ocorrências',s:'Ocorrências',t:'Web',c:'#a78bfa',d:'Central de Despacho: dashboard, kanban com arrastar e soltar, registro de ocorrência e despacho de guarnições.'},
  {k:'ela',n:'Ela Segura',s:'Ela Segura',t:'App',c:'#f0447c',ph:1,d:'App da mulher: botão do pânico, risco de proximidade, gravação de áudio e diário de segurança.'},
  {k:'cons',n:'Safeway · Consulta',s:'Consulta',t:'Web',c:'#34d399',d:'Passagens de veículos, verificação de passagem, rotas por placa e mapa de câmeras.'},
- {k:'mon',n:'Safeway · Monitoramento',s:'Monitoramento',t:'Web',c:'#34d399',d:'Alertas de placa e de velocidade, gerenciamento, criação, edição e exclusão de alertas.'}
+ {k:'mon',n:'Safeway · Monitoramento',s:'Monitoramento',t:'Web',c:'#34d399',d:'Alertas de placa e de velocidade, gerenciamento, criação, edição e exclusão de alertas.'},
+ {k:'aud',n:'Safeway · Auditoria',s:'Auditoria',t:'Web',c:'#34d399',d:'Registros de auditoria: pesquisa, ordenação, detalhes do registro e exportação de relatório.'}
 ];
-const swLast={cons:'list',mon:'mAl'};
-function curMod(){ return view==='sw'?(swIsMon()?'mon':'cons'):view; }
-function markMods(){ if(view==='sw'){ if(swIsMon()) swLast.mon=sw.state; else swLast.cons=sw.state; } const m=curMod(); document.querySelectorAll('#dock button[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m)); const c=$('dock-ctl'); if(c) c.classList.toggle('on',document.body.classList.contains('showctl')); }
+const swLast={cons:'list',mon:'mAl',aud:'aList'};
+const SW_HOME={cons:'list',mon:'mAl',aud:'aList'};
+function swMod(){ return swIsAud()?'aud':swIsMon()?'mon':'cons'; }
+function curMod(){ return view==='sw'?swMod():view; }
+function markMods(){ if(view==='sw'){ swLast[swMod()]=sw.state==='aLoad'?'aList':sw.state; } const m=curMod(); document.querySelectorAll('#dock button[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m)); const c=$('dock-ctl'); if(c) c.classList.toggle('on',document.body.classList.contains('showctl')); }
 function goMod(k){ if(window.innerWidth<980||document.body.classList.contains('full')) toggleSide(false);
   if(k==='app'){ setView('app'); return; }
   if(k==='web'){ setView('web'); renderCD(); return; }
   if(k==='ela'){ setView('ela'); renderEla(); return; }
-  setView('sw'); const mon=k==='mon'; if(swIsMon()!==mon) swGo(mon?(SWS[swLast.mon]?swLast.mon:'mAl'):(SWS[swLast.cons]?swLast.cons:'list')); else renderSW(); }
+  setView('sw'); if(swMod()!==k) swGo(SWS[swLast[k]]?swLast[k]:SW_HOME[k]); else renderSW(); }
 function buildHome(){
   $('dock').innerHTML=MODS.filter(modOk).map(m=>`<button data-m="${m.k}" style="--mc:${m.c}" onclick="goMod('${m.k}')" title="${m.n}">${modSvg(m.k)}${m.s}</button>`).join('')+`<span class="sp"></span><hr><button onclick="toggleSide()" title="Lista de telas do protótipo">${modSvg('telas')}Telas</button><button id="dock-ctl" onclick="toggleCtl()" title="Mostra ou esconde os controles do protótipo (voltar, simulações)">${modSvg('ctl')}Controles</button><button onclick="toggleFs(false)" title="Sair da tela cheia (Esc)">${modSvg('sair')}Sair</button>`; }
 function toggleCtl(){ document.body.classList.toggle('showctl'); markMods(); }
